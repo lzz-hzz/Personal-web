@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">AFU | 创意开发者 & 机器人工程师</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      background-color: #0a0a0f;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
+    ::selection { background: rgba(0,212,255,0.3); color: #fff; }
+
+    .glass {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .glass-strong {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    /* ============ AURORA TEXT EFFECT (no shake) ============ */
+    @keyframes aurora {
+      0%   { background-position: 0% 50%; }
+      25%  { background-position: 50% 100%; }
+      50%  { background-position: 100% 50%; }
+      75%  { background-position: 50% 0%; }
+      100% { background-position: 0% 50%; }
+    }
+    .aurora-text,
+    .gradient-text {
+      background: linear-gradient(
+        135deg,
+        #00d4ff 0%, #a855f7 25%, #ff6b35 50%, #00d4ff 75%, #a855f7 100%
+      );
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: aurora 6s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+
+    /* Color-specific aurora variants for inline colored text */
+    .aurora-cyan {
+      background: linear-gradient(
+        135deg,
+        #00d4ff 0%, #22d3ee 25%, #06b6d4 50%, #67e8f9 75%, #00d4ff 100%
+      );
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: aurora 5s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+    .aurora-orange {
+      background: linear-gradient(
+        135deg,
+        #ff6b35 0%, #fb923c 25%, #f97316 50%, #fdba74 75%, #ff6b35 100%
+      );
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: aurora 5s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+    .aurora-purple {
+      background: linear-gradient(
+        135deg,
+        #a855f7 0%, #c084fc 25%, #8b5cf6 50%, #e879f9 75%, #a855f7 100%
+      );
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: aurora 5s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+    .aurora-green {
+      background: linear-gradient(
+        135deg,
+        #34d399 0%, #4ade80 25%, #10b981 50%, #86efac 75%, #34d399 100%
+      );
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: aurora 5s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+    .aurora-gold {
+      background: linear-gradient(
+        135deg,
+        #fbbf24 0%, #fcd34d 25%, #f59e0b 50%, #fef08a 75%, #fbbf24 100%
+      );
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: aurora 5s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+    .aurora-pink {
+      background: linear-gradient(
+        135deg,
+        #ec4899 0%, #f472b6 25%, #db2777 50%, #f9a8d4 75%, #ec4899 100%
+      );
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: aurora 5s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+    /* ================================================ */
+    .glow-cyan { box-shadow: 0 0 20px rgba(0,212,255,0.15), 0 0 60px rgba(0,212,255,0.05); }
+
+    @keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)} }
+    @keyframes slideInLeft { from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)} }
+    @keyframes slideInRight { from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)} }
+    @keyframes ping { 75%,100%{transform:scale(2);opacity:0} }
+    @keyframes scrollBounce { 0%,100%{transform:translateY(0)}50%{transform:translateY(8px)} }
+    @keyframes langSpin { from{transform:rotate(0deg)}to{transform:rotate(180deg)} }
+
+    .animate-fade-up { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+    .animate-slide-left { animation: slideInLeft 0.8s ease forwards; opacity: 0; }
+    .animate-slide-right { animation: slideInRight 0.8s ease forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.15s; } .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; } .delay-4 { animation-delay: 0.6s; } .delay-5 { animation-delay: 0.75s; }
+
+    /* Nav active */
+    .nav-item { position: relative; transition: all 0.2s; }
+    .nav-item.active::after {
+      content:''; position:absolute; inset:0;
+      background:rgba(0,212,255,0.1); border-radius:12px; border:1px solid rgba(0,212,255,0.2);
+    }
+
+    /* Spline 3D iframe container */
+    .spline-hero-container {
+      position:absolute; inset:0; z-index:0;
+      overflow: hidden;
+      background: #0a0a0f;
+    }
+    .spline-hero-container iframe {
+      display:block; width:100%; height:100%;
+      border:none; outline:none;
+    }
+    .canvas-overlay {
+      position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:radial-gradient(ellipse at center, transparent 30%, #0a0a0f 75%);
+    }
+    /* Hero content: let mouse pass through to Spline iframe, restore for links/buttons */
+    .hero-content-layer { pointer-events: none; }
+    .hero-content-layer a,
+    .hero-content-layer button { pointer-events: auto; }
+
+    /* ============ LIQUID GLASS BACKGROUND (About Section) ============ */
+    .liquid-glass-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.015);
+      backdrop-filter: blur(60px) saturate(140%);
+      -webkit-backdrop-filter: blur(60px) saturate(140%);
+      /* Subtle inner shadow for glass thickness */
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
+        0 25px 50px -12px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    /* Animated flowing light orbs behind the glass */
+    .liquid-glass-container::before {
+      content: '';
+      position: absolute;
+      inset: -100%;
+      background:
+        radial-gradient(ellipse 60% 50% at 25% 40%, rgba(0, 212, 255, 0.18), transparent 60%),
+        radial-gradient(ellipse 50% 60% at 75% 60%, rgba(168, 85, 247, 0.14), transparent 60%),
+        radial-gradient(ellipse 45% 45% at 50% 20%, rgba(255, 107, 53, 0.1), transparent 55%),
+        radial-gradient(ellipse 55% 55% at 30% 75%, rgba(34, 211, 238, 0.08), transparent 50%);
+      animation: liquidFlow 12s ease-in-out infinite;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Secondary flow layer for depth */
+    .liquid-glass-container::after {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background:
+        radial-gradient(ellipse 50% 40% at 60% 30%, rgba(0, 212, 255, 0.1), transparent 50%),
+        radial-gradient(ellipse 40% 50% at 20% 70%, rgba(168, 85, 247, 0.08), transparent 50%);
+      animation: liquidFlow2 16s ease-in-out infinite reverse;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes liquidFlow {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translate(8%, -5%) rotate(3deg) scale(1.08);
+      }
+      50% {
+        transform: translate(-4%, 8%) rotate(-2deg) scale(1.05);
+      }
+      75% {
+        transform: translate(5%, 3%) rotate(2deg) scale(1.12);
+      }
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes liquidFlow2 {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      33% {
+        transform: translate(-6%, 5%) rotate(-4deg) scale(1.1);
+      }
+      66% {
+        transform: translate(4%, -8%) rotate(3deg) scale(1.15);
+      }
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+    }
+
+    /* Refractive edge highlights */
+    .liquid-glass-highlight {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .liquid-glass-highlight::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25) 20%,
+        rgba(0, 212, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0.25) 80%,
+        transparent
+      );
+      animation: edgeShimmer 6s ease-in-out infinite;
+    }
+    .liquid-glass-highlight::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 212, 255, 0.2) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(168, 85, 247, 0.15) 100%
+      );
+      animation: edgeShimmer2 8s ease-in-out infinite;
+    }
+
+    @keyframes edgeShimmer {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    @keyframes edgeShimmer2 {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Floating specular highlights on the surface */
+    .liquid-glass-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .liquid-glass-sheen::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.02) 8%,
+        transparent 16%,
+        transparent 44%,
+        rgba(255, 255, 255, 0.015) 52%,
+        transparent 60%,
+        transparent 88%,
+        rgba(255, 255, 255, 0.01) 92%,
+        transparent 100%
+      );
+      animation: sheenRotate 20s linear infinite;
+    }
+
+    @keyframes sheenRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ============ 3D CUBE (About Section) ============ */
+    .cube-container {
+      width: 180px;
+      height: 180px;
+      perspective: 800px;
+      margin: 0;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cube-container:hover {
+      transform: scale(1.25);
+    }
+    .cube {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: cubeRotate 12s infinite linear;
+    }
+    .cube-container:hover .cube {
+      animation-play-state: paused;
+    }
+    .face {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      color: #fff;
+      font-size: 14px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      /* Dark glass theme matching site */
+      background: rgba(10,10,20,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+
+      /* Glowing border with gradient */
+      border: 2px solid transparent;
+      background-clip: padding-box;
+
+      /* Glow shadow */
+      box-shadow:
+        inset 0 0 30px rgba(0,212,255,0.05),
+        0 0 15px rgba(168,85,247,0.08);
+    }
+
+    /* Individual face colors */
+    .face.front {
+      transform: translateZ(90px);
+      border-color: rgba(0,212,255,0.35);
+      box-shadow: inset 0 0 40px rgba(0,212,255,0.08), 0 0 20px rgba(0,212,255,0.15);
+    }
+    .face.back {
+      transform: rotateY(180deg) translateZ(90px);
+      border-color: rgba(168,85,247,0.35);
+      box-shadow: inset 0 0 40px rgba(168,85,247,0.08), 0 0 20px rgba(168,85,247,0.15);
+    }
+    .face.right {
+      transform: rotateY(90deg) translateZ(90px);
+      border-color: rgba(255,107,53,0.35);
+      box-shadow: inset 0 0 40px rgba(255,107,53,0.08), 0 0 20px rgba(255,107,53,0.15);
+    }
+    .face.left {
+      transform: rotateY(-90deg) translateZ(90px);
+      border-color: rgba(34,211,238,0.35);
+      box-shadow: inset 0 0 40px rgba(34,211,238,0.08), 0 0 20px rgba(34,211,238,0.15);
+    }
+    .face.top {
+      transform: rotateX(90deg) translateZ(90px);
+      border-color: rgba(250,204,21,0.3);
+      box-shadow: inset 0 0 40px rgba(250,204,21,0.06), 0 0 18px rgba(250,204,21,0.12);
+    }
+    .face.bottom {
+      transform: rotateX(-90deg) translateZ(90px);
+      border-color: rgba(236,72,153,0.35);
+      box-shadow: inset 0 0 40px rgba(236,72,153,0.08), 0 0 20px rgba(236,72,153,0.15);
+    }
+
+    @keyframes cubeRotate {
+      0% { transform: rotateX(-15deg) rotateY(0deg); }
+      100% { transform: rotateX(-15deg) rotateY(360deg); }
+    }
+
+    /* Stat card hover scale effect - using class to ensure it works */
+    .stat-card {
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: scale(1.06);
+      border-color: rgba(0, 212, 255, 0.4);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.15), 0 4px 12px rgba(0, 212, 255, 0.1);
+    }
+
+    /* Card hover */
+    .skill-card { transition:all .3s ease; }
+    .skill-card:hover { transform:scale(1.02) translateY(-4px); border-color:rgba(255,255,255,.15)!important; }
+    .project-card { transition:all .4s ease; }
+    .project-card:hover img { filter:grayscale(0)!important; transform:scale(1.05); }
+
+    /* Noise overlay */
+    .noise-overlay::after {
+      content:''; position:fixed; inset:0; opacity:.03; pointer-events:none; z-index:9999;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Reveal */
+    .reveal { transition: all .7s cubic-bezier(.16,1,.3,1); }
+    .reveal.hidden-reveal { opacity:0; transform:translateY(30px); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* Mobile menu */
+    .mobile-menu { display:none; }
+    @media (max-width:767px) {
+      .desktop-nav { display:none!important; }
+      .mobile-menu-btn { display:flex!important; }
+      .mobile-menu.open { display:flex; }
+    }
+
+    /* Lang switcher */
+    .lang-switch {
+      position:relative; display:flex; align-items:center; gap:4px;
+      cursor:pointer; user-select:none;
+    }
+    .lang-switch .lang-icon {
+      width:28px; height:28px; border-radius:8px;
+      background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+      display:flex; align-items:center; justify-content:center;
+      font-size:13px; font-weight:700; color:white/70;
+      transition:all .25s ease;
+    }
+    .lang-switch:hover .lang-icon {
+      background:rgba(0,212,255,0.1); border-color:rgba(0,212,255,0.3); color:#00d4ff;
+    }
+    .lang-switch .lang-label {
+      font-size:12px; font-weight:600; color:rgba(255,255,255,0.5);
+      transition:color .2s;
+    }
+    .lang-switch:hover .lang-label { color:rgba(255,255,255,0.8); }
+
+    /* ====== HORIZONTAL SCROLL WITH GUIDE RAIL ====== */
+    .projects-section {
+      position: relative;
+      padding: 60px 0 80px;
+    }
+
+    /* Scroll container */
+    .scroll-rail-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 40px 0 0;
+    }
+
+    /* projects-scroll styles moved to responsive section (overflow:hidden for v8 engine) */
+
+    /* Guide Rail Line - the main horizontal track */
+    .guide-rail {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: auto;
+      bottom: 36px;
+      height: 2px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.08) 10%,
+        rgba(255, 255, 255, 0.08) 90%,
+        transparent
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glow effect on rail */
+    .guide-rail::before {
+      content: '';
+      position: absolute;
+      inset: -4px 0;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(0, 212, 255, 0.05) 15%,
+        rgba(168, 85, 247, 0.08) 50%,
+        rgba(255, 107, 53, 0.05) 85%,
+        transparent
+      );
+      filter: blur(8px);
+      border-radius: 999px;
+    }
+
+    /* Scroll Progress Indicator (the "wheel" on the rail) */
+    .rail-indicator {
+      position: absolute;
+      left: 48px;
+      bottom: 30px; /* centered on rail */
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #00d4ff;
+      box-shadow:
+        0 0 12px rgba(0, 212, 255, 0.6),
+        0 0 30px rgba(0, 212, 255, 0.3);
+      z-index: 2;
+      pointer-events: none;
+      transition: transform 0.1s ease-out;
+    }
+
+    /* Pulsing ring around indicator */
+    .rail-indicator::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 212, 255, 0.35);
+      animation: pulse-ring 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.6); opacity: 0; }
+    }
+
+    /* Station dots on rail - positioned under each card */
+    .station-dots {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 34px;
+      height: 6px;
+      display: flex;
+      gap: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .station-dot {
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      transition: all 0.4s ease;
+    }
+    .station-dot.active {
+      background: rgba(0, 212, 255, 0.7);
+      box-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+    }
+    .station-dot.passed {
+      background: rgba(0, 212, 255, 0.3);
+    }
+
+    /* Project cards on rail */
+    .project-card {
+      flex-shrink: 0;
+      width: 340px;
+      position: relative;
+      will-change: transform;
+    }
+
+    /* Smooth card lift — only transform transitions */
+    .project-card {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.4s ease;
+    }
+
+    /* Active card highlight */
+    .project-card.active-card {
+      transform: translateY(-12px) scale(1.04);
+      z-index: 3;
+    }
+    .project-card.active-card > div:first-child {
+      border-color: rgba(0, 212, 255, 0.25) !important;
+      box-shadow:
+        0 0 30px rgba(0, 212, 255, 0.08),
+        0 8px 32px rgba(0, 0, 0, 0.3) !important;
+      transition: border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    /* Edge fade masks for scroll container */
+    .scroll-edge-left,
+    .scroll-edge-right {
+      position: absolute;
+      top: 20px;
+      bottom: 120px; /* above rail area */
+      width: 80px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .scroll-edge-left {
+      left: 0;
+      background: linear-gradient(to right, #0a0a0f, transparent);
+    }
+    .scroll-edge-right {
+      right: 0;
+      background: linear-gradient(to left, #0a0a0f, transparent);
+    }
+
+
+
+    /* Scroll hint text */
+    .scroll-hint {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.25);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: hint-pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes hint-pulse {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.55; }
+    }
+
+    @media (min-width: 1024px) {
+      .project-card { width: 400px; }
+    }
+    @media (max-width: 767px) {
+      .guide-rail,
+      .rail-indicator,
+      .station-dots,
+        .scroll-hint { display: none; }
+      .scroll-rail-container { padding-top: 0; }
+      .projects-scroll { padding: 12px 16px 40px; gap: 16px; }
+    }
+
+    /* Text transition for lang switch */
+    [data-i18n] { transition:opacity .15s ease; }
+    .lang-switching [data-i18n] { opacity:0; }
+
+    /* ========== v2 REFACTORED PAGE STYLES ========== */
+
+    /* --- Timeline --- */
+    .timeline-item { transition: all 0.4s ease; }
+    @keyframes pulse-slow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(2.2); }
+    }
+    .animate-pulse-slow { animation: pulse-slow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .animate-pulse-subtle { animation: pulse-subtle 2s ease-in-out infinite; }
+
+    /* --- Skill Progress Bars (Aurora fill) --- */
+    .skill-bar {
+      width: var(--bar-width, 0%);
+      will-change: width;
+      position: relative;
+    }
+    .skill-bar::after {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      animation: shimmer-bar 2.5s ease-in-out infinite paused;
+    }
+    .skill-row:hover .skill-bar::after { animation-play-state: running; }
+    @keyframes shimmer-bar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    /* --- Project Cards v2 --- */
+    .project-card { transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .project-card.active-card { 
+      transform: scale(1.02) translateY(-8px);
+      z-index: 10;
+    }
+    .projects-scroll-wrapper { position: relative; overflow: hidden; }
+    .projects-scroll {
+      display: flex;
+      gap: 40px;
+      overflow: hidden;
+      padding-bottom: 12px;
+      cursor: default;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .projects-scroll::-webkit-scrollbar { display:none; }
+
+    /* --- Spline Loading Overlay --- */
+    #about-spline-loading {
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    /* --- Form Aurora Focus Glow --- */
+    .form-input:focus {
+      box-shadow: 0 0 0 1px rgba(0,212,255,0.15), 0 0 20px -4px rgba(0,212,255,0.25) !important;
+    }
+
+    /* Scroll drag cursor - removed (wheel-only mode) */
+
+    /* ==========================================
+       AWARDS TIMELINE
+       Staggered reveal animation for timeline items
+       ========================================== */
+    .timeline-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .timeline-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- Timeline Bell Curve Hover Interaction --- */
+    .award-item {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+      position: relative;
+      z-index: 1;
+    }
+    .award-item .award-glass-inner {
+      transition: box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Timeline dot subtle pulse on first award's dot */
+    @keyframes dotGlow {
+      0%, 100% { box-shadow: 0 0 8px rgba(251,191,36,0.15); }
+      50% { box-shadow: 0 0 16px rgba(251,191,36,0.3); }
+    }
+  </style>
+</head>
+<body class="noise-overlay">
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-5 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="font-display text-2xl font-bold tracking-tighter">
+        <span class="gradient-text">AFU</span><span class="text-white/40 ml-1 hidden sm:inline">.</span><span class="text-white/40 text-sm font-normal ml-1 hidden sm:inline">dev</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="desktop-nav flex items-center gap-1">
+        <a href="#hero" class="nav-item px-4 py-2 rounded-xl text-sm font-medium text-accent-cyan flex items-center gap-2 active"><svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M224 115.54H32a14 14 0 000 28h192a14 14 0 000-28Zm0-68H32a14 14 0 000 28h192a14 14 0 000-28Zm0 136H32a14 14 0 000 28h192a14 14 0 000-28Z"/></svg><span data-i18n="nav_home">首页</span></a>
+        <a href="#about" class="nav-item px-4 py-2 rounded-xl text-sm font-medium text-white/60 hover:text-white flex items-center gap-2"><svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M172 120a44 44 0 1 0-44-44 44 44 0 0 0 44 44Zm0-64a20 20 0 1 1-20 20 20 20 0 0 1 20-20Zm64 144v8a8 8 0 0 1-16 0v-8a40 40 0 0 0-40-40H164a40 40 0 0 0-40 40v8a8 8 0 0 1-16 0v-8a56.06 56.06 0 0 1 56-56h16a56.06 56.06 0 0 1 56 56ZM92 156a8 8 0 0 1-8 8H48a40 40 0 0 0-40 40v8a8 8 0 0 1-16 0v-8a56.06 56.06 0 0 1 56-56h36a8 8 0 0 1 8 8ZM80 108a36 36 0 1 0-36-36 36 36 0 0 0 36 36Zm0-56a20 20 0 1 1-20 20 20 20 0 0 1 20-20Z"/></svg><span data-i18n="nav_about">关于</span></a>
+        <a href="#skills" class="nav-item px-4 py-2 rounded-xl text-sm font-medium text-white/60 hover:text-white flex items-center gap-2"><svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M140 180a12 12 0 1 1-12 12 12 12 0 0 1 12-12ZM128 84c-18.52 0-32 10.08-32 24a12 12 0 0 0 23.73 2.67C120.66 107.78 123.59 108 128 108c13.25 0 19.57 4.87 20 8-.43 3.13-6.75 8-20 8s-19.57-4.87-20-8a12 12 0 0 0-23.73-2.67c0 13.92 13.48 24 32 24s32-10.08 32-24-13.48-24-32-24c-13.25 0-19.57-4.87-20-8 .43-3.13 6.75-8 20-8s19.57-4.87 20 8a12 12 0 0 0 23.73 2.67c0-13.92-13.48-24-32-24Zm0-72a96 96 0 0 0-96 96c0 24.17 9.07 46.23 24 63V232a16 16 0 0 0 16 16h112a16 16 0 0 0 16-16v-65a95.77 95.77 0 0 0 24-63A96 96 0 0 0 128 12Zm64 148.69V224H64v-63.31A79.71 79.71 0 0 1 48 128a80 80 0 1 1 160 0 79.71 79.71 0 0 1-16 32.69Z"/></svg><span data-i18n="nav_skills">技能</span></a>
+        <a href="#projects" class="nav-item px-4 py-2 rounded-xl text-sm font-medium text-white/60 hover:text-white flex items-center gap-2"><svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M216 88H152V40a16 16 0 0 0-16-16H40a16 16 0 0 0-16 16v120a16 16 0 0 0 16 16h64v48a16 16 0 0 0 16 16h96a16 16 0 0 0 16-16V104a16 16 0 0 0-16-16ZM40 152V40h96l.01 48H104a16 16 0 0 0-16 16v48Zm176 64H120V104h96l.01 112Z"/></svg><span data-i18n="nav_projects">项目</span></a>
+        <a href="#contact" class="nav-item px-4 py-2 rounded-xl text-sm font-medium text-white/60 hover:text-white flex items-center gap-2"><svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M232 56H180a36 36 0 0 0-36 36v28H112a36 36 0 0 0-36 36v48a36 36 0 0 0 36 36h120a16 16 0 0 0 16-16V72a16 16 0 0 0-16-16ZM112 204v-48h32v84h-32a12 12 0 0 1-12-12Zm104 12h-52V124a12 12 0 0 1 12-12h44v104a4 4 0 0 1-4 4ZM180 80a12 12 0 0 1 12 12v20h-44V92a12 12 0 0 1 12-12Zm-58 116a16 16 0 1 1-16-16 16 16 0 0 1 16 16Zm88 0a16 16 0 1 1-16-16 16 16 0 0 1 16 16Z"/></svg><span data-i18n="nav_contact">联系</span></a>
+
+        <!-- Language Switcher -->
+        <button id="lang-toggle" class="lang-switch ml-2" onclick="toggleLang()" title="Switch Language / 切换语言" aria-label="Language switcher">
+          <span class="lang-icon" id="lang-icon">中</span>
+          <span class="lang-label hidden sm:inline" id="lang-label">CN</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleLang()" class="sm:hidden glass px-2.5 py-1.5 rounded-lg text-xs font-bold text-white/60 hover:text-[#00d4ff] transition-colors" aria-label="语言切换">中</button>
+        <button id="mobile-toggle" class="mobile-menu-btn hidden relative w-10 h-10 items-center justify-center glass rounded-xl" onclick="toggleMobileMenu()">
+          <svg id="menu-icon-open" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M228 128a12 12 0 0 1-12 12H40a12 12 0 0 1 0-24h176a12 12 0 0 1 12 12ZM40 76h176a12 12 0 0 0 0-24H40a12 12 0 0 0 0 24Zm176 104H40a12 12 0 0 0 0 24h176a12 12 0 0 0 0-24Z"/></svg>
+          <svg id="menu-icon-close" class="hidden" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 pt-20 bg-bg/90 backdrop-blur-xl">
+      <div class="px-6 pt-4 space-y-2">
+        <a href="#hero" onclick="closeMobileMenu()" class="w-full flex items-center gap-3 px-5 py-4 rounded-2xl text-left font-medium text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20"><span data-i18n="nav_home">首页</span></a>
+        <a href="#about" onclick="closeMobileMenu()" class="w-full flex items-center gap-3 px-5 py-4 rounded-2xl text-left font-medium text-white/70 hover:bg-white/5"><span data-i18n="nav_about">关于</span></a>
+        <a href="#skills" onclick="closeMobileMenu()" class="w-full flex items-center gap-3 px-5 py-4 rounded-2xl text-left font-medium text-white/70 hover:bg-white/5"><span data-i18n="nav_skills">技能</span></a>
+        <a href="#projects" onclick="closeMobileMenu()" class="w-full flex items-center gap-3 px-5 py-4 rounded-2xl text-left font-medium text-white/70 hover:bg-white/5"><span data-i18n="nav_projects">项目</span></a>
+        <a href="#contact" onclick="closeMobileMenu()" class="w-full flex items-center gap-3 px-5 py-4 rounded-2xl text-left font-medium text-white/70 hover:bg-white/5"><span data-i18n="nav_contact">联系</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section id="hero" class="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
+    <!-- Spline 3D Robot Scene -->
+    <div class="spline-hero-container" id="spline-container">
+      <iframe
+        id="spline-iframe"
+        src="https://my.spline.design/nexbotrobotcharacterconcept-hlrLyw3gpIwvSpvANiSiMToZ/"
+        title="NexBot 3D Robot"
+        loading="eager"
+        allow="autoplay; fullscreen"
+        style="position:absolute; inset:0;"
+      ></iframe>
+      <div id="spline-loading" style="position:absolute; inset:0; z-index:5; pointer-events:none; background:#0a0a0f; transition:opacity 1s ease;"></div>
+    </div>
+    <!-- Gradient overlay for readability -->
+    <div class="canvas-overlay"></div>
+
+    <div class="hero-content-layer relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <!-- Status badge -->
+          <div class="animate-fade-up delay-2 inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-[ping_1s_ease-in-out_infinite] absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+            </span>
+            <span class="text-sm text-white/70" data-i18n="hero_status">开放接项目</span>
+          </div>
+
+          <!-- Title -->
+          <h1 class="animate-fade-up delay-3 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter leading-none mb-6">
+            <span data-i18n="hero_greeting">你好，我是</span><br/>
+            <span class="gradient-text">Afu</span>
+            <span class="text-white/40 text-3xl sm:text-4xl md:text-5xl lg:text-6xl ml-2 md:ml-3 font-light">.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="animate-fade-up delay-4 text-lg sm:text-xl text-white/80 max-w-xl mb-8 leading-relaxed font-light">
+            <span data-i18n="hero_subtitle_line1">智能机器人技术 &amp; 软件工程</span><br/>
+            <span data-i18n="hero_subtitle_line2">3D 打印创客，羽毛球爱好者</span>
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="animate-fade-up delay-5 flex flex-wrap gap-4 mb-10">
+            <a href="#projects" class="group relative px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#00d4ff] to-blue-500 text-white font-semibold text-sm inline-block overflow-hidden transition-shadow hover:shadow-[0_0_30px_rgba(0,212,255,0.3)]">
+              <span class="relative z-10 flex items-center gap-2"><span data-i18n="hero_cta_work">查看作品</span><svg class="group-hover:translate-y-0.5 transition-transform" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span>
+            </a>
+            <a href="#contact" class="px-7 py-3.5 rounded-2xl glass text-white/80 font-medium text-sm hover:text-white hover:bg-white/[0.08] transition-all inline-block" data-i18n="hero_cta_contact">联系我</a>
+          </div>
+
+          <!-- Social links -->
+          <div class="flex items-center gap-4 animate-fade-up delay-5">
+            <a href="#" class="p-2.5 rounded-xl glass hover:bg-white/[0.08] text-white/50 hover:text-[#00d4ff] transition-all">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M216 208h-40V121.85a56 56 0 1 0-88-45.93V208H48V48h40v33.51A95.91 95.91 0 0 1 160 48h8a72 72 0 0 1 48 67.77ZM32 48h16v160H32ZM120 24a24 24 0 1 1-24-24 24 24 0 0 1 24 24Z"/></svg>
+            </a>
+            <a href="mailto:afu@example.com" class="p-2.5 rounded-xl glass hover:bg-white/[0.08] text-white/50 hover:text-[#00d4ff] transition-all">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M231.84 175.09A56 56 0 0 1 176 224H80a56 56 0 0 1-47.81-84.83l79.5-132.53a16 16 0 0 1 27.56 0L207.27 130h-38.89l-29.37-49a8 8 0 1 0-13.74 8.24L154.62 138H176a40 40 0 0 1 35.78 22.25 40.16 40.16 0 0 1 20.06 14.84ZM82.86 184h93.28l-26.94 44.95a8 8 0 0 1-6.86 3.9h-52.68a8 8 0 0 1-6.8-12.21Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats cards (right side) - vertical column -->
+        <div class="hidden lg:flex flex-col gap-4 ml-auto animate-slide-right delay-4">
+          <div class="stat-card glass rounded-2xl p-6 w-48 animate-fade-up delay-4 cursor-default">
+            <div class="font-display text-3xl font-bold gradient-text mb-1">6+</div>
+            <div class="text-sm text-white/40" data-i18n="stat_awards">获奖次数</div>
+          </div>
+          <div class="stat-card glass rounded-2xl p-6 w-48 animate-fade-up delay-5 cursor-default">
+            <div class="font-display text-3xl font-bold gradient-text mb-1">16</div>
+            <div class="text-sm text-white/40" data-i18n="stat_parts">项目数量</div>
+          </div>
+          <div class="stat-card glass rounded-2xl p-6 w-48 animate-fade-up cursor-default" style="animation-delay:0.7s;">
+            <div class="font-display text-3xl font-bold gradient-text mb-1">2</div>
+            <div class="text-sm text-white/40" data-i18n="stat_coffee">专利数量</div>
+          </div>
+          <div class="stat-card glass rounded-2xl p-6 w-48 animate-fade-up cursor-default" style="animation-delay:0.85s;">
+            <div class="font-display text-3xl font-bold gradient-text mb-1">2027</div>
+            <div class="text-sm text-white/40" data-i18n="stat_graduate">毕业年份</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-2 animate-fade-up" style="animation-delay:1.5s;">
+      <span class="text-xs text-white/30 tracking-widest uppercase" data-i18n="scroll_hint">向下滚动</span>
+      <div style="animation: scrollBounce 1.5s ease-in-out infinite;" class="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center pt-1.5">
+        <div class="w-1 h-2 bg-[#00d4ff] rounded-full"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT SECTION v3 — Full-width Hero Typography ============ -->
+  <section id="about" class="relative min-h-[100dvh] overflow-hidden flex items-center">
+    <!-- Background ambient -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/4 right-0 w-[800px] h-[600px] bg-gradient-to-bl from-[#00d4ff]/[0.06] via-[#a855f7]/[0.03] to-transparent rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-0 left-0 w-[600px] h-[400px] bg-gradient-to-tr from-[#ff6b35]/[0.03] to-transparent rounded-full blur-[100px]"></div>
+    </div>
+
+    <!-- Water Ripple Animation -->
+    <div class="absolute right-[16%] sm:right-[22%] lg:right-[30%] top-1/2 -translate-y-1/2 -translate-x-1/3 pointer-events-none z-[1]" aria-hidden="true">
+      <style>
+        .ripple-ring {
+          position: absolute;
+          top: 50%; left: 50%;
+          transform: translate(-50%, -50%);
+          border-radius: 50%;
+          border-style: solid;
+          animation: ripple-expand 4s ease-out infinite;
+          opacity: 0;
+        }
+        .ripple-ring:nth-child(1) { width: 120px; height: 120px; border-width: 1.5px; border-color: #00d4ff; animation-delay: 0s; }
+        .ripple-ring:nth-child(2) { width: 120px; height: 120px; border-width: 1.5px; border-color: rgba(0,212,255,0.7); animation-delay: 1s; }
+        .ripple-ring:nth-child(3) { width: 120px; height: 120px; border-width: 1.5px; border-color: rgba(168,85,247,0.6); animation-delay: 2s; }
+        .ripple-ring:nth-child(4) { width: 120px; height: 120px; border-width: 1px; border-color: rgba(168,85,247,0.35); animation-delay: 3s; }
+
+        @keyframes ripple-expand {
+          0% {
+            width: 120px; height: 120px;
+            opacity: 0;
+            box-shadow: 0 0 0 rgba(0,212,255,0);
+          }
+          10% {
+            opacity: 1;
+            box-shadow:
+              0 0 8px rgba(0,212,255,0.15),
+              inset 0 0 6px rgba(0,212,255,0.08);
+          }
+          40% {
+            box-shadow:
+              0 0 20px rgba(0,212,255,0.08),
+              0 0 40px rgba(168,85,247,0.05),
+              inset 0 0 12px rgba(0,212,255,0.04);
+          }
+          70% {
+            opacity: 0.35;
+            box-shadow: none;
+          }
+          100% {
+            width: 840px;
+            height: 840px;
+            opacity: 0;
+            box-shadow: none;
+            filter: blur(1px);
+          }
+        }
+
+        /* Ripple center dot */
+        .ripple-center {
+          position: absolute;
+          top: 50%; left: 50%;
+          transform: translate(-50%, -50%);
+          width: 14px; height: 14px;
+          border-radius: 50%;
+          background: radial-gradient(circle, #00d4ff 0%, rgba(168,85,247,0.6) 100%);
+          animation: center-pulse 2.5s ease-in-out infinite;
+          box-shadow: 0 0 18px rgba(0,212,255,0.5), 0 0 40px rgba(168,85,247,0.25);
+        }
+        @keyframes center-pulse {
+          0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+          50% { transform: translate(-50%, -50%) scale(2); opacity: 0.6; }
+        }
+      </style>
+      <div class="ripple-center"></div>
+      <div class="ripple-ring"></div>
+      <div class="ripple-ring"></div>
+      <div class="ripple-ring"></div>
+      <div class="ripple-ring"></div>
+    </div>
+
+    <!-- Right: 3D Tilt Card -->
+    <div class="absolute right-[8%] sm:right-[15%] lg:right-[22%] top-1/2 -translate-y-1/2 pointer-events-auto select-none z-20">
+      <style>
+        :root {
+          --about-card-height: min(400px, 52vh);
+          --about-card-width: calc(var(--about-card-height) / 1.5);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        .about-card {
+          width: var(--about-card-width);
+          height: var(--about-card-height);
+          position: relative;
+          display: flex;
+          justify-content: center;
+          align-items: flex-end;
+          padding: 0 36px;
+          perspective: 2500px;
+          cursor: pointer;
+        }
+        .about-card .cover-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 6px;
+        }
+        .about-card .wrapper {
+          transition: all 0.5s ease;
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          z-index: -1;
+          border-radius: 6px;
+          line-height: 0;
+        }
+        .about-card:hover .wrapper {
+          transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+          box-shadow: 2px 35px 32px -8px rgba(0,0,0,0.75);
+        }
+        .about-card .wrapper::before,
+        .about-card .wrapper::after {
+          content: '';
+          opacity: 0;
+          width: 100%;
+          transition: all 0.5s ease;
+          position: absolute;
+          left: 0;
+          border-radius: 6px;
+        }
+        .about-card .wrapper::before {
+          top: 0;
+          height: 100%;
+          background-image: linear-gradient(
+            to top,
+            transparent 46%,
+            rgba(12,13,19,0.5) 68%,
+            rgba(12,13,19) 97%
+          );
+        }
+        .about-card .wrapper::after {
+          bottom: 0;
+          opacity: 1;
+          height: 80px;
+          background-image: linear-gradient(
+            to bottom,
+            transparent 46%,
+            rgba(12,13,19,0.5) 68%,
+            rgba(12,13,19) 97%
+          );
+        }
+        .about-card:hover .wrapper::before,
+        .about-card:hover .wrapper::after { opacity: 1; }
+        .about-card:hover .wrapper::after { height: 120px; }
+
+        .about-card .title-text {
+          font-size: 28px;
+          font-weight: bold;
+          color: #fff;
+          letter-spacing: 4px;
+          transition: transform 0.5s ease;
+          text-shadow: 0 0 10px #000;
+          position: relative; z-index: 2;
+        }
+        .about-card:hover .title-text {
+          transform: translate3d(0%, -50px, 100px);
+        }
+        .about-card .character {
+          width: 100%;
+          opacity: 0;
+          transition: all 0.5s ease;
+          position: absolute;
+          z-index: -1;
+          bottom: 0;
+        }
+        .about-card:hover .character {
+          opacity: 1;
+          transform: translate3d(0%, -30%, 100px);
+        }
+      </style>
+      <div class="about-card">
+        <div class="wrapper">
+          <img
+            src="https://www.imgur.la/images/2026/05/04/1777894514904.png"
+            class="cover-image"
+          />
+        </div>
+        <div class="title-text">AFU</div>
+        <img
+          src="https://www.imgur.la/images/2026/05/04/IMG_20260504_195145478263394ea7faa4.png"
+          class="character"
+        />
+      </div>
+    </div>
+
+    <!-- Left Content Area -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20 md:py-0">
+      <div class="max-w-2xl lg:max-w-3xl">
+        <!-- Tiny Label -->
+        <div class="mb-6 md:mb-8">
+          <span class="inline-block aurora-cyan text-[10px] sm:text-xs font-mono tracking-[0.25em] uppercase px-3.5 py-1.5 rounded-full border border-[#00d4ff]/15 bg-[#00d4ff]/[0.04]" data-i18n="about_label">About Me</span>
+        </div>
+
+        <!-- Hero Name — Extra Large -->
+        <h2 class="font-display leading-[0.9] tracking-tight">
+          <span class="block text-[clamp(3rem,8vw,7rem)] font-black text-white">阿福</span>
+          <span class="block mt-2 sm:mt-3 text-[clamp(1.2rem,3vw,2.2rem)] font-extralight text-white/20 tracking-widest uppercase">Afu</span>
+        </h2>
+
+        <!-- One-line Role -->
+        <div class="mt-6 sm:mt-8 md:mt-10">
+          <p class="text-base sm:text-lg md:text-xl font-light leading-relaxed text-white/45" data-i18n="about_one_line">
+            厦门理工学院 · 智能机器人技术<br class="sm:hidden"/>
+            <span class="aurora-cyan">将好奇心转化为创造</span> 的探索者
+          </p>
+        </div>
+
+        <!-- Divider -->
+        <div class="mt-8 sm:mt-10 md:mt-12 w-16 h-[2px] bg-gradient-to-r from-[#00d4ff]/60 to-transparent rounded-full"></div>
+
+        <!-- Quick Stats Row -->
+        <div class="mt-8 sm:mt-10 grid grid-cols-3 gap-4 sm:gap-8 max-w-md">
+          <div>
+            <div class="text-xl sm:text-2xl md:text-3xl font-bold text-white font-display">6+</div>
+            <div class="text-[10px] sm:text-xs text-white/25 mt-1 font-mono tracking-wide">AWARDS</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl md:text-3xl font-bold text-white font-display">16</div>
+            <div class="text-[10px] sm:text-xs text-white/25 mt-1 font-mono tracking-wide">PROJECTS</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl md:text-3xl font-bold text-white font-display">2</div>
+            <div class="text-[10px] sm:text-xs text-white/25 mt-1 font-mono tracking-wide">PATENTS</div>
+          </div>
+        </div>
+
+        <!-- Tag Pills -->
+        <div class="mt-8 sm:mt-10 flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-lg text-[11px] text-white/35 border border-white/[0.05] bg-white/[0.02] hover:border-[#00d4ff]/20 hover:text-white/50 transition-all duration-300 cursor-default">🏫 厦门理工</span>
+          <span class="px-3 py-1.5 rounded-lg text-[11px] text-white/35 border border-white/[0.05] bg-white/[0.02] hover:border-[#ff6b35]/20 hover:text-white/50 transition-all duration-300 cursor-default">🤖 机器人工程</span>
+          <span class="px-3 py-1.5 rounded-lg text-[11px] text-white/35 border border-white/[0.05] bg-white/[0.02] hover:border-[#fbbf24]/20 hover:text-white/50 transition-all duration-300 cursor-default">📷 摄影</span>
+          <span class="px-3 py-1.5 rounded-lg text-[11px] text-white/35 border border-white/[0.05] bg-white/[0.02] hover:border-[#34d399]/20 hover:text-white/50 transition-all duration-300 cursor-default">🏸 羽毛球</span>
+          <span class="px-3 py-1.5 rounded-lg text-[11px] text-white/35 border border-white/[0.05] bg-white/[0.02] hover:border-[#a855f7]/20 hover:text-white/50 transition-all duration-300 cursor-default">📍 <span data-i18n="about_location_tag">福州</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom scroll hint -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
+      <div class="w-[1px] h-8 bg-gradient-to-b from-white/40 to-transparent animate-pulse-slow"></div>
+    </div>
+  </section>
+
+
+  <!-- ============ AWARDS TIMELINE SECTION ============ -->
+  <section id="awards" class="relative py-32 md:py-40 overflow-hidden reveal-section">
+    <div class="absolute top-1/2 left-0 w-[500px] h-[500px] bg-[#fbbf24]/[0.03] rounded-full blur-[120px] pointer-events-none -translate-x-1/3"></div>
+    <div class="absolute bottom-10 right-0 w-[400px] h-[400px] bg-[#a855f7]/[0.03] rounded-full blur-[100px] pointer-events-none translate-x-1/4"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Header -->
+      <div class="mb-16 reveal">
+        <span class="aurora-gold text-xs font-mono tracking-[0.2em] uppercase mb-3 block" data-i18n="awards_label">Honors &amp; Awards</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white max-w-2xl" data-i18n="awards_full_title">
+          荣誉<span class="gradient-text">历程</span>
+        </h2>
+        <p class="mt-4 text-sm text-white/40 max-w-xl leading-relaxed" data-i18n="awards_subtitle">2025-2026 学年 · 竞赛与学术荣誉记录</p>
+      </div>
+
+      <!-- Vertical Timeline -->
+      <div class="awards-timeline relative">
+
+        <!-- Timeline line -->
+        <div class="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-yellow-400/30 via-cyan-400/20 to-purple-400/20"></div>
+
+        <!-- Award 1 -->
+        <div class="award-item relative pl-12 pb-10 timeline-item">
+          <div class="timeline-dot absolute left-0 top-1.5 w-10 h-10 rounded-full flex items-center justify-center z-10"
+               style="background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(251,191,36,0.05)); border: 1.5px solid rgba(251,191,36,0.35);">
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 256 256"><path d="M180 98.57a56.09 56.09 0 1 0-104 0L68 208h32l8.73-43.64A55.72 55.72 0 0 0 128 172a55.72 55.72 0 0 0 19.27-3.64L156 208h32ZM96 92a32 32 0 1 1 32 32 32 32 0 0 1-32-32Zm32 56a40 40 0 0 0 14.67-2.81L136 112h-16l-6.67 33.19A40 40 0 0 0 128 148Z"/></svg>
+          </div>
+          <div class="glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-yellow-400/20 transition-all duration-500 group hover:-translate-y-1 award-glass-inner">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+              <div class="flex-shrink-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium bg-yellow-400/10 border border-yellow-400/20 text-yellow-300/90" data-i18n="awd_1_level">三等奖</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-display text-sm sm:text-base font-semibold text-white/90 leading-snug group-hover:text-white transition-colors duration-300" data-i18n="awd_1_title">海峡大学生人工智能创意赛</h3>
+                <p class="mt-1.5 text-xs text-white/35 font-mono">2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Award 2 -->
+        <div class="award-item relative pl-12 pb-10 timeline-item">
+          <div class="timeline-dot absolute left-0 top-1.5 w-10 h-10 rounded-full flex items-center justify-center z-10"
+               style="background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05)); border: 1.5px solid rgba(59,130,246,0.35);">
+            <svg width="16" height="16" fill="#60a5fa" viewBox="0 0 256 256"><path d="M180 98.57a56.09 56.09 0 1 0-104 0L68 208h32l8.73-43.64A55.72 55.72 0 0 0 128 172a55.72 55.72 0 0 0 19.27-3.64L156 208h32ZM96 92a32 32 0 1 1 32 32 32 32 0 0 1-32-32Zm32 56a40 40 0 0 0 14.67-2.81L136 112h-16l-6.67 33.19A40 40 0 0 0 128 148Z"/></svg>
+          </div>
+          <div class="glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-blue-400/20 transition-all duration-500 group hover:-translate-y-1 award-glass-inner">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+              <div class="flex-shrink-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium bg-blue-400/10 border border-blue-400/20 text-blue-300/90" data-i18n="awd_2_level">三等奖</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-display text-sm sm:text-base font-semibold text-white/90 leading-snug group-hover:text-white transition-colors duration-300" data-i18n="awd_2_title">一带一路暨金砖国家技能发展与技术创新大赛<br/>第二届人形机器人场景应用挑战赛省级选拔赛</h3>
+                <p class="mt-1.5 text-xs text-white/35 font-mono">2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Award 3 -->
+        <div class="award-item relative pl-12 pb-10 timeline-item">
+          <div class="timeline-dot absolute left-0 top-1.5 w-10 h-10 rounded-full flex items-center justify-center z-10"
+               style="background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(168,85,247,0.05)); border: 1.5px solid rgba(168,85,247,0.35);">
+            <svg width="16" height="16" fill="#c084fc" viewBox="0 0 256 256"><path d="M180 98.57a56.09 56.09 0 1 0-104 0L68 208h32l8.73-43.64A55.72 55.72 0 0 0 128 172a55.72 55.72 0 0 0 19.27-3.64L156 208h32ZM96 92a32 32 0 1 1 32 32 32 32 0 0 1-32-32Zm32 56a40 40 0 0 0 14.67-2.81L136 112h-16l-6.67 33.19A40 40 0 0 0 128 148Z"/></svg>
+          </div>
+          <div class="glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-purple-400/20 transition-all duration-500 group hover:-translate-y-1 award-glass-inner">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+              <div class="flex-shrink-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium bg-purple-400/10 border border-purple-400/20 text-purple-300/90" data-i18n="awd_3_level">二等奖</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-display text-sm sm:text-base font-semibold text-white/90 leading-snug group-hover:text-white transition-colors duration-300" data-i18n="awd_3_title">金砖国家职业技能大赛<br/>人工智能机器人系统集成及应用赛项 · 全国地区选拔赛</h3>
+                <p class="mt-1.5 text-xs text-white/35 font-mono">2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Award 4 -->
+        <div class="award-item relative pl-12 pb-10 timeline-item">
+          <div class="timeline-dot absolute left-0 top-1.5 w-10 h-10 rounded-full flex items-center justify-center z-10"
+               style="background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05)); border: 1.5px solid rgba(59,130,246,0.35);">
+            <svg width="16" height="16" fill="#60a5fa" viewBox="0 0 256 256"><path d="M180 98.57a56.09 56.09 0 1 0-104 0L68 208h32l8.73-43.64A55.72 55.72 0 0 0 128 172a55.72 55.72 0 0 0 19.27-3.64L156 208h32ZM96 92a32 32 0 1 1 32 32 32 32 0 0 1-32-32Zm32 56a40 40 0 0 0 14.67-2.81L136 112h-16l-6.67 33.19A40 40 0 0 0 128 148Z"/></svg>
+          </div>
+          <div class="glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-blue-400/20 transition-all duration-500 group hover:-translate-y-1 award-glass-inner">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+              <div class="flex-shrink-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium bg-blue-400/10 border border-blue-400/20 text-blue-300/90" data-i18n="awd_4_level">三等奖</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-display text-sm sm:text-base font-semibold text-white/90 leading-snug group-hover:text-white transition-colors duration-300" data-i18n="awd_4_title">福州市第十五届在榕高校大学生科学艺术展</h3>
+                <p class="mt-1.5 text-xs text-white/35 font-mono">2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Award 5 -->
+        <div class="award-item relative pl-12 pb-10 timeline-item">
+          <div class="timeline-dot absolute left-0 top-1.5 w-10 h-10 rounded-full flex items-center justify-center z-10"
+               style="background: linear-gradient(135deg, rgba(148,163,184,0.15), rgba(148,163,184,0.05)); border: 1.5px solid rgba(148,163,184,0.35);">
+            <svg width="16" height="16" fill="#94a3b8" viewBox="0 0 256 256"><path d="M180 98.57a56.09 56.09 0 1 0-104 0L68 208h32l8.73-43.64A55.72 55.72 0 0 0 128 172a55.72 55.72 0 0 0 19.27-3.64L156 208h32ZM96 92a32 32 0 1 1 32 32 32 32 0 0 1-32-32Zm32 56a40 40 0 0 0 14.67-2.81L136 112h-16l-6.67 33.19A40 40 0 0 0 128 148Z"/></svg>
+          </div>
+          <div class="glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-slate-400/20 transition-all duration-500 group hover:-translate-y-1 award-glass-inner">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+              <div class="flex-shrink-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-400/10 border border-slate-400/20 text-slate-300/90" data-i18n="awd_5_level">优秀奖</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-display text-sm sm:text-base font-semibold text-white/90 leading-snug group-hover:text-white transition-colors duration-300" data-i18n="awd_5_title">福建省2025职业院校技能大赛</h3>
+                <p class="mt-1.5 text-xs text-white/35 font-mono">2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Award 6 -->
+        <div class="award-item relative pl-12 pb-2 timeline-item">
+          <div class="timeline-dot absolute left-0 top-1.5 w-10 h-10 rounded-full flex items-center justify-center z-10"
+               style="background: linear-gradient(135deg, rgba(251,191,36,0.18), rgba(245,158,11,0.08)); border: 1.5px solid rgba(251,191,36,0.45); box-shadow: 0 0 20px rgba(251,191,36,0.08);">
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 256 256"><path d="M180 98.57a56.09 56.09 0 1 0-104 0L68 208h32l8.73-43.64A55.72 55.72 0 0 0 128 172a55.72 55.72 0 0 0 19.27-3.64L156 208h32ZM96 92a32 32 0 1 1 32 32 32 32 0 0 1-32-32Zm32 56a40 40 0 0 0 14.67-2.81L136 112h-16l-6.67 33.19A40 40 0 0 0 128 148Z"/></svg>
+          </div>
+          <div class="glass rounded-2xl p-5 sm:p-6 border border-yellow-400/[0.12] hover:border-yellow-400/30 transition-all duration-500 group hover:-translate-y-1 award-glass-inner"
+               style="box-shadow: 0 0 30px rgba(251,191,36,0.03);">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+              <div class="flex-shrink-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-gradient-to-r from-yellow-400/20 to-amber-400/15 border border-yellow-400/30 text-yellow-200 shadow-sm shadow-yellow-400/5" data-i18n="awd_6_level">一等奖</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-display text-sm sm:text-base font-semibold text-white/95 leading-snug group-hover:text-white transition-colors duration-300" data-i18n="awd_6_title">2026福建省中华职业信息技术创新应用大赛<br/>信息安全赛道</h3>
+                <p class="mt-1.5 text-xs text-white/35 font-mono">2026</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /awards-timeline -->
+
+      <!-- Bell Curve Hover Interaction -->
+      <script>
+        // Bell curve init deferred to main init block (bottom of page)
+        window.__awardsBellCurveInit = function() {
+          var items = document.querySelectorAll('.award-item');
+          if (!items || items.length === 0) { console.warn('[Awards] No .award-item found'); return; }
+
+          // Auto-add award-glass-inner class to inner glass divs
+          items.forEach(function(item) {
+            var glass = item.querySelector('.glass');
+            if (glass && !glass.classList.contains('award-glass-inner')) {
+              glass.classList.add('award-glass-inner');
+            }
+          });
+
+          var n = items.length;
+          var SIGMA = 1.3;
+          var HOVER_SCALE = 1.12;
+          var MIN_SCALE = 0.72;
+
+          function gaussian(d) {
+            return Math.exp(-(d * d) / (2 * SIGMA * SIGMA));
+          }
+
+          function calcScale(d) {
+            var g = gaussian(d);
+            return MIN_SCALE + g * (HOVER_SCALE - MIN_SCALE);
+          }
+
+          function applyBellCurve(hoverIdx) {
+            items.forEach(function(item, i) {
+              var dist = Math.abs(i - hoverIdx);
+              var sc = i === hoverIdx ? HOVER_SCALE : calcScale(dist);
+
+              if (i === hoverIdx) {
+                item.style.transform = 'scale(' + sc.toFixed(3) + ') translateY(-8px)';
+                item.style.zIndex = '20';
+              } else {
+                item.style.transform = 'scale(' + sc.toFixed(3) + ')';
+                item.style.zIndex = String(Math.round((1 - dist / n) * 8));
+              }
+
+              var glass = item.querySelector('.award-glass-inner');
+              if (glass) {
+                if (i === hoverIdx) {
+                  glass.style.boxShadow = '0 12px 48px rgba(251,191,36,0.2), 0 4px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08)';
+                  glass.style.borderColor = 'rgba(251,191,36,0.3)';
+                } else {
+                  glass.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                  glass.style.borderColor = '';
+                }
+                item.style.opacity = (0.45 + 0.55 * gaussian(dist)).toFixed(3);
+              }
+            });
+          }
+
+          function resetAll() {
+            items.forEach(function(item) {
+              item.style.transform = '';
+              item.style.zIndex = '';
+              item.style.opacity = '';
+              var glass = item.querySelector('.award-glass-inner');
+              if (glass) {
+                glass.style.boxShadow = '';
+                glass.style.borderColor = '';
+              }
+            });
+          }
+
+          items.forEach(function(item, idx) {
+            var glass = item.querySelector('.award-glass-inner');
+            if (!glass) return;
+            glass.addEventListener('mouseenter', function() { applyBellCurve(idx); });
+            glass.addEventListener('mouseleave', function() { resetAll(); });
+          });
+
+          console.log('[Awards] Bell curve hover initialized:', n, 'cards');
+        };
+      </script>
+
+    </div>
+  </section>
+
+
+  <!-- ============ SKILLS SECTION v2 ============ -->
+  <section id="skills" class="relative py-32 md:py-40 reveal-section">
+    <div class="absolute top-1/3 right-0 w-[600px] h-[600px] bg-[#a855f7]/[0.03] rounded-full blur-[120px] pointer-events-none translate-x-1/3"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Header -->
+      <div class="mb-16 reveal">
+        <span class="aurora-purple text-xs font-mono tracking-[0.2em] uppercase mb-3 block" data-i18n="skills_label">Expertise</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white max-w-2xl">
+          <span data-i18n="skills_title_prefix">驱动我的</span><span class="gradient-text" data-i18n="skills_title_highlight">核心能力</span>
+        </h2>
+      </div>
+
+      <!-- Skill Progress Matrix -->
+      <div class="space-y-5 reveal">
+        <!-- Skill 1: Robotics & Hardware -->
+        <div class="skill-row glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-[#00d4ff]/15 transition-all duration-500 group">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-3">
+            <div class="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-[#00d4ff]/12 group-hover:bg-[#00d4ff]/18 transition-colors duration-500">
+              <svg width="22" height="22" fill="#00d4ff" viewBox="0 0 256 256"><path d="M196 168a35.78 35.78 0 0 1-8-1.26V208a16 16 0 0 1-16 16h-40a16 16 0 0 1-16-16v-39.38A36 36 0 1 1 140 168ZM128 80a36 36 0 0 1-24 33.87V152h48V113.87A36 36 0 0 1 128 80Zm0-64a44 44 0 0 0-42.65 32.58 4 4 0 0 0 2.71 4.94 4 4 0 0 0 5-1.85A27.94 27.94 0 0 1 156 68a4 4 0 0 0 4-4V20a4 4 0 0 0-4.61-4C137 14.36 115.92 16 96 16Z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="font-display text-base font-bold text-white/90 tracking-tight" data-i18n="skill_robotics_title">机器人 &amp; 硬件</h3>
+                <span class="text-xs font-mono aurora-cyan font-semibold tabular-nums">92%</span>
+              </div>
+              <!-- Progress bar -->
+              <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                <div class="skill-bar h-full rounded-full bg-gradient-to-r from-[#00d4ff] to-cyan-400 w-0 transition-all duration-1000 ease-out" style="--bar-width:92%;" data-bar-color="cyan"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-white/40 leading-relaxed mb-2.5 pl-[60px]" data-i18n="skill_robotics_desc">机械臂设计、嵌入式开发（STM32/ESP32）、PLC集成及工业自动化。</p>
+          <div class="flex flex-wrap gap-1.5 pl-[60px]">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#00d4ff]/10 aurora-cyan border border-[#00d4ff]/15 text-white/60">STM32</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#00d4ff]/10 aurora-cyan border border-[#00d4ff]/15 text-white/60">ESP32</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#00d4ff]/10 aurora-cyan border border-[#00d4ff]/15 text-white/60">SolidWorks</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#00d4ff]/10 aurora-cyan border border-[#00d4ff]/15 text-white/60">3D打印</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#00d4ff]/10 aurora-cyan border border-[#00d4ff]/15 text-white/60">PLC</span>
+          </div>
+        </div>
+
+        <!-- Skill 2: Frontend Development -->
+        <div class="skill-row glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-[#a855f7]/15 transition-all duration-500 group">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-3">
+            <div class="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-[#a855f7]/12 group-hover:bg-[#a855f7]/18 transition-colors duration-500">
+              <svg width="22" height="22" fill="#a855f7" viewBox="0 0 256 256"><path d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h56v24H88a8 8 0 0 0 0 16h80a8 8 0 0 0 0-16h-8v-24h56a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16ZM88 220v-24h80v24ZM216 200H40V56h176Z"/><path d="M96 104h24v24H96zM144 104h24v24h-24zM96 144h24v24H96zM144 144h24v24h-24z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="font-display text-base font-bold text-white/90 tracking-tight" data-i18n="skill_frontend_title">前端开发</h3>
+                <span class="text-xs font-mono aurora-purple font-semibold tabular-nums">84%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                <div class="skill-bar h-full rounded-full bg-gradient-to-r from-[#a855f7] to-violet-400 w-0 transition-all duration-1000 ease-out" style="--bar-width:84%;" data-bar-color="purple"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-white/40 leading-relaxed mb-2.5 pl-[60px]" data-i18n="skill_frontend_desc">使用React/Next.js构建现代网页，响应式设计，像素级UI。</p>
+          <div class="flex flex-wrap gap-1.5 pl-[60px]">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#a855f7]/10 aurora-purple border border-[#a855f7]/15 text-white/60">React</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#a855f7]/10 aurora-purple border border-[#a855f7]/15 text-white/60">Next.js</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#a855f7]/10 aurora-purple border border-[#a855f7]/15 text-white/60">TypeScript</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#a855f7]/10 aurora-purple border border-[#a855f7]/15 text-white/60">Tailwind</span>
+          </div>
+        </div>
+
+        <!-- Skill 3: Embedded Systems -->
+        <div class="skill-row glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-[#34d399]/15 transition-all duration-500 group">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-3">
+            <div class="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-[#34d399]/12 group-hover:bg-[#34d399]/18 transition-colors duration-500">
+              <svg width="22" height="22" fill="#34d399" viewBox="0 0 256 256"><path d="M4 136V120a4 4 0 0 1 4-4h28V80a20 20 0 0 1 20-20h44V32a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v28h44a20 20 0 0 1 20 20v36h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-28v44a20 20 0 0 1-20 20h-44v28a4 4 0 0 1-4 4h-16a4 4 0 0 1-4-4v-28H56a20 20 0 0 1-20-20v-44H8a4 4 0 0 1-4-4ZM56 188h144a4 4 0 0 0 4-4V84a4 4 0 0 0-4-4H56a4 4 0 0 0-4 4v100a4 4 0 0 0 4 4Z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="font-display text-base font-bold text-white/90 tracking-tight" data-i18n="skill_embedded_title">嵌入式系统</h3>
+                <span class="text-xs font-mono text-emerald-400 font-semibold tabular-nums">76%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                <div class="skill-bar h-full rounded-full bg-gradient-to-r from-[#34d399] to-emerald-300 w-0 transition-all duration-1000 ease-out" style="--bar-width:76%;" data-bar-color="green"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-white/40 leading-relaxed mb-2.5 pl-[60px]" data-i18n="skill_embedded_desc">固件开发、传感器集成、电机控制及物联网连接方案。</p>
+          <div class="flex flex-wrap gap-1.5 pl-[60px]">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#34d399]/10 text-emerald-400/80 border border-[#34d399]/15 text-white/60">C/C++</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#34d399]/10 text-emerald-400/80 border border-[#34d399]/15 text-white/60">Arduino</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#34d399]/10 text-emerald-400/80 border border-[#34d399]/15 text-white/60">传感器</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#34d399]/10 text-emerald-400/80 border border-[#34d399]/15 text-white/60">IoT</span>
+          </div>
+        </div>
+
+        <!-- Skill 4: 3D Design & Modeling -->
+        <div class="skill-row glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-[#fbbf24]/15 transition-all duration-500 group">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-3">
+            <div class="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-[#fbbf24]/12 group-hover:bg-[#fbbf24]/18 transition-colors duration-500">
+              <svg width="22" height="22" fill="#fbbf24" viewBox="0 0 256 256"><path d="M225 167.82l-55.07-31.8L225 106.18a4 4 0 0 0 1.47-5.47l-8-13.86a4 4 0 0 0-5.47-1.46L158 117.19V53.09a4 4 0 0 0-4-4h-16a4 4 0 0 0-4 4v64.1L98 85.39a4 4 0 0 0-5.47 1.46l-8 13.86a4 4 0 0 0 1.47 5.47l55.07 29.84L86 167.82a4 4 0 0 0-1.47 5.47l8 13.86A4 4 0 0 0 98 188.61l36-31.81v64.11a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4v-64.11l36 31.81a4 4 0 0 0 5.47-1.46l8-13.86a4 4 0 0 0-1.47-5.47Z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="font-display text-base font-bold text-white/90 tracking-tight" data-i18n="skill_3d_title">3D 设计 &amp; 建模</h3>
+                <span class="text-xs font-mono text-yellow-400 font-semibold tabular-nums">72%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                <div class="skill-bar h-full rounded-full bg-gradient-to-r from-[#fbbf24] to-amber-300 w-0 transition-all duration-1000 ease-out" style="--bar-width:72%;" data-bar-color="gold"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-white/40 leading-relaxed mb-2.5 pl-[60px]" data-i18n="skill_3d_desc">SolidWorks CAD建模、机械零件设计与原型可视化。</p>
+          <div class="flex flex-wrap gap-1.5 pl-[60px]">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#fbbf24]/10 text-yellow-400/80 border border-[#fbbf24]/15 text-white/60">SolidWorks</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#fbbf24]/10 text-yellow-400/80 border border-[#fbbf24]/15 text-white/60">CAD</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#fbbf24]/10 text-yellow-400/80 border border-[#fbbf24]/15 text-white/60">原型制作</span>
+          </div>
+        </div>
+
+        <!-- Skill 5: Photography -->
+        <div class="skill-row glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-[#ff6b35]/15 transition-all duration-500 group">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-3">
+            <div class="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-[#ff6b35]/12 group-hover:bg-[#ff6b35]/18 transition-colors duration-500">
+              <svg width="22" height="22" fill="#ff6b35" viewBox="0 0 256 256"><path d="M208 80H155.28l-14.15-28.3A16 16 0 0 0 126.72 44H129.28a16 16 0 0 0-14.31 8.84L100.72 80H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16H208a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16ZM128 176a36 36 0 1 1 36-36 36 36 0 0 1-36 36Zm36-64a12 12 0 1 1 12-12 12 12 0 0 1-12 12Z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="font-display text-base font-bold text-white/90 tracking-tight" data-i18n="skill_photo_title">摄影 &amp; 视觉艺术</h3>
+                <span class="text-xs font-mono text-orange-400 font-semibold tabular-nums">58%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                <div class="skill-bar h-full rounded-full bg-gradient-to-r from-[#ff6b35] to-orange-300 w-0 transition-all duration-1000 ease-out" style="--bar-width:58%;" data-bar-color="orange"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-white/40 leading-relaxed mb-2.5 pl-[60px]" data-i18n="skill_photo_desc">通过镜头捕捉瞬间，构图与视觉叙事。</p>
+          <div class="flex flex-wrap gap-1.5 pl-[60px]">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#ff6b35]/10 text-orange-400/80 border border-[#ff6b35]/15 text-white/60">人像</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#ff6b35]/10 text-orange-400/80 border border-[#ff6b35]/15 text-white/60">风光</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#ff6b35]/10 text-orange-400/80 border border-[#ff6b35]/15 text-white/60">构图</span>
+          </div>
+        </div>
+
+        <!-- Skill 6: Creative Tools -->
+        <div class="skill-row glass rounded-2xl p-5 sm:p-6 border border-white/[0.05] hover:border-[#ec4899]/15 transition-all duration-500 group">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-3">
+            <div class="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-[#ec4899]/12 group-hover:bg-[#ec4899]/18 transition-colors duration-500">
+              <svg width="22" height="22" fill="#ec4899" viewBox="0 0 256 256"><path d="M215.79 118.17a80 80 0 1 0-114.55 97.38 8 8 0 0 0 11.27-7.71V184a40 40 0 0 1 40-40h28.69a40 40 0 0 1 34.59 19.77ZM96 152a24 24 0 1 1-24-24A24 24 0 0 1 96 152Zm32-64a16 16 0 1 1-16-16A16 16 0 0 1 128 88Zm56 40a16 16 0 1 1-16-16A16 16 0 0 1 184 128Zm-24 56a24 24 0 1 1 24-24A24 24 0 0 1 160 184Zm-32 40h32v16h-32Zm-48 16h-16v-16h16Z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="font-display text-base font-bold text-white/90 tracking-tight" data-i18n="skill_creative_title">创意工具 &amp; 自动化</h3>
+                <span class="text-xs font-mono text-pink-400 font-semibold tabular-nums">68%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                <div class="skill-bar h-full rounded-full bg-gradient-to-r from-[#ec4899] to-pink-300 w-0 transition-all duration-1000 ease-out" style="--bar-width:68%;" data-bar-color="pink"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-white/40 leading-relaxed mb-2.5 pl-[60px]" data-i18n="skill_creative_desc">从设计到部署的全栈创意工作流，包含云服务与自动化。</p>
+          <div class="flex flex-wrap gap-1.5 pl-[60px]">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#ec4899]/10 text-pink-400/80 border border-[#ec4899]/15 text-white/60">UI设计</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#ec4899]/10 text-pink-400/80 border border-[#ec4899]/15 text-white/60">自动化</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#ec4899]/10 text-pink-400/80 border border-[#ec4899]/15 text-white/60">云端开发</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ PROJECTS SECTION v2 ============ -->
+  <section id="projects" class="relative py-32 md:py-40 overflow-x-clip overflow-y-visible reveal-section">
+    <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#ff6b35]/[0.03] rounded-full blur-[120px] pointer-events-none -translate-x-1/3"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Header -->
+      <div class="mb-14 flex items-end justify-between reveal">
+        <div>
+          <span class="aurora-orange text-xs font-mono tracking-[0.2em] uppercase mb-3 block" data-i18n="proj_label">Portfolio</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white max-w-2xl">
+            <span data-i18n="proj_title_prefix">精选</span><span class="gradient-text" data-i18n="proj_title_highlight">项目</span>
+          </h2>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 text-xs text-white/30">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="proj_scroll_hint">横向滑动浏览</span>
+        </div>
+      </div>
+
+      <!-- Horizontal Scroll Container -->
+      <div class="projects-scroll-wrapper">
+        <div class="projects-scroll" id="pscroll">
+
+          <!-- Spacer for first card visibility (mirrors trailing spacer) -->
+          <div class="w-[calc(50vw-48px)] flex-shrink-0 min-w-[200px]"></div>
+
+          <!-- Project 1: 智能小屋 -->
+          <div class="project-card flex-shrink-0 w-[85vw] sm:w-[420px] lg:w-[460px] first:ml-0 last:mr-0">
+            <div class="glass rounded-[2rem] overflow-hidden border border-white/[0.05] hover:border-[#00d4ff]/20 transition-all duration-500 group">
+              <!-- Cover Area -->
+              <div class="relative aspect-video overflow-hidden bg-gradient-to-br from-[#0c1825] to-[#060a10] flex items-center justify-center">
+                <div class="text-center space-y-3 opacity-60">
+                  <div class="w-14 h-14 rounded-2xl bg-[#00d4ff]/15 flex items-center justify-center mx-auto">
+                    <svg width="26" height="26" fill="#00d4ff" viewBox="0 0 256 256"><path d="M120 208V136h-8a40 40 0 0 1 0-80h32a40 40 0 0 1 0 80h-8v72a16 16 0 0 0 16 16h64a16 16 0 0 0 16-16V104a16 16 0 0 0-16-16h-28V56a16 16 0 0 0-16-16h-80a16 16 0 0 0-16 16v32H40a16 16 0 0 0-16 16v88a16 16 0 0 0 16 16h64a16 16 0 0 0 16-16zm24-112a24 24 0 0 0-24 24h32a24 24 0 0 0-24-24ZM56 192v-64h48v64Zm144-72h-32v88h32Z"/></svg>
+                  </div>
+                  <p class="text-[11px] text-white/40 font-mono" data-i18n="proj1_placeholder">IoT Smart Home System</p>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-70"></div>
+                <!-- Badge -->
+                <div class="absolute top-4 left-4">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium backdrop-blur-md bg-[#fbbf24]/20 text-[#fbbf24] border border-[#fbbf24]/30" data-i18n="proj1_badge">
+                    <svg width="12" height="12" fill="#fbbf24" viewBox="0 0 256 256"><path d="M235.8 119.38l-97.65-56.38a16 16 0 0 0-16 0L24.5 119.38a16 16 0 0 0-8 13.85v48.54a16 16 0 0 0 8 13.84l97.65 56.38a16 16 0 0 0 16 0l97.65-56.38a16 16 0 0 0 8-13.84v-48.54a16 16 0 0 0-8-13.85ZM128 195l-81.65-47.15V101.15L128 153.94l81.65-47.15v46.7Z"/>
+                    </svg> 已获奖
+                  </span>
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class="p-6 space-y-3.5">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-white tracking-tight" data-i18n="proj1_title">智能小屋</h3>
+                  <p class="text-xs text-white/35 mt-0.5" data-i18n="proj1_subtitle">基于 IoT 的智能居住场景模拟系统</p>
+                </div>
+                <p class="text-[13px] text-white/45 leading-relaxed line-clamp-2" data-i18n="proj1_desc">集成环境感知与设备自动化联动，实现灯光、窗帘、温湿度的远程管控。兼具实用性与演示性，适合课程展示。</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">ESP32</span>
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">STM32</span>
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">物联网</span>
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">蓝牙通信</span>
+                </div>
+                <div class="pt-2.5 border-t border-white/[0.05] flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-medium px-2 py-1 rounded-full bg-[#fbbf24]/10 text-[#fbbf24]/90" data-i18n="proj1_award_1">科学艺术展三等奖</span>
+                  <span class="text-[11px] font-medium px-2 py-1 rounded-full bg-[#fbbf24]/10 text-[#fbbf24]/90" data-i18n="proj1_award_2">AI创意赛三等奖</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: 小型人形机器人 -->
+          <div class="project-card flex-shrink-0 w-[85vw] sm:w-[420px] lg:w-[460px]">
+            <div class="glass rounded-[2rem] overflow-hidden border border-white/[0.05] hover:border-[#a855f7]/20 transition-all duration-500 group">
+              <div class="relative aspect-video overflow-hidden bg-gradient-to-br from-[#14101e] to-[#0a0810] flex items-center justify-center">
+                <div class="text-center space-y-3 opacity-60">
+                  <div class="w-14 h-14 rounded-2xl bg-[#a855f7]/15 flex items-center justify-center mx-auto">
+                    <svg width="26" height="26" fill="#a855f7" viewBox="0 0 256 256"><path d="M196 168a35.78 35.78 0 0 1-8-1.26V208a16 16 0 0 1-16 16h-40a16 16 0 0 1-16-16v-39.38A36 36 0 1 1 140 168ZM128 80a36 36 0 0 1-24 33.87V152h48V113.87A36 36 0 0 1 128 80Zm0-64a44 44 0 0 0-42.65 32.58 4 4 0 0 0 2.71 4.94 4 4 0 0 0 5-1.85A27.94 27.94 0 0 1 156 68a4 4 0 0 0 4-4V20a4 4 0 0 0-4.61-4C137 14.36 115.92 16 96 16Z"/></svg>
+                  </div>
+                  <p class="text-[11px] text-white/40 font-mono" data-i18n="proj2_placeholder">Humanoid Robot Prototype</p>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-70"></div>
+                <div class="absolute top-4 left-4">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium backdrop-blur-md bg-[#fbbf24]/20 text-[#fbbf24] border border-[#fbbf24]/30" data-i18n="proj2_badge">
+                    <svg width="12" height="12" fill="#fbbf24" viewBox="0 0 256 256"><path d="M235.8 119.38l-97.65-56.38a16 16 0 0 0-16 0L24.5 119.38a16 16 0 0 0-8 13.85v48.54a16 16 0 0 0 8 13.84l97.65 56.38a16 16 0 0 0 16 0l97.65-56.38a16 16 0 0 0 8-13.84v-48.54a16 16 0 0 0-8-13.85ZM128 195l-81.65-47.15V101.15L128 153.94l81.65-47.15v46.7Z"/>
+                    </svg> 已获奖
+                  </span>
+                </div>
+              </div>
+              <div class="p-6 space-y-3.5">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-white tracking-tight" data-i18n="proj2_title">小型人形机器人</h3>
+                  <p class="text-xs text-white/35 mt-0.5" data-i18n="proj2_subtitle">具备基础动作与交互功能的教学演示机器人</p>
+                </div>
+                <p class="text-[13px] text-white/45 leading-relaxed line-clamp-2" data-i18n="proj2_desc">舵机驱动实现行走、挥手、转身等动作，集成语音识别模块响应指令。易组装、可扩展。</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">舵机控制</span>
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">Python</span>
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">视觉算法</span>
+                </div>
+                <div class="pt-2.5 border-t border-white/[0.05] flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-medium px-2 py-1 rounded-full bg-[#fbbf24]/10 text-[#fbbf24]/90" data-i18n="proj2_award">人形机器人大赛省级三等奖</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: 智能药房 -->
+          <div class="project-card flex-shrink-0 w-[85vw] sm:w-[420px] lg:w-[460px]">
+            <div class="glass rounded-[2rem] overflow-hidden border border-white/[0.05] hover:border-[#34d399]/20 transition-all duration-500 group">
+              <div class="relative aspect-video overflow-hidden bg-gradient-to-br from-[#0c1a14] to-[#060c09] flex items-center justify-center">
+                <div class="text-center space-y-3 opacity-60">
+                  <div class="w-14 h-14 rounded-2xl bg-[#34d399]/15 flex items-center justify-center mx-auto">
+                    <svg width="26" height="26" fill="#34d399" viewBox="0 0 256 256"><path d="M4 136V120a4 4 0 0 1 4-4h28V80a20 20 0 0 1 20-20h44V32a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v28h44a20 20 0 0 1 20 20v36h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-28v44a20 20 0 0 1-20 20h-44v28a4 4 0 0 1-4 4h-16a4 4 0 0 1-4-4v-28H56a20 20 0 0 1-20-20v-44H8a4 4 0 0 1-4-4ZM56 188h144a4 4 0 0 0 4-4V84a4 4 0 0 0-4-4H56a4 4 0 0 0-4 4v100a4 4 0 0 0 4 4Z"/></svg>
+                  </div>
+                  <p class="text-[11px] text-white/40 font-mono" data-i18n="proj3_placeholder">Smart Pharmacy System</p>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-70"></div>
+                <div class="absolute top-4 left-4">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium backdrop-blur-md bg-[#fbbf24]/20 text-[#fbbf24] border border-[#fbbf24]/30" data-i18n="proj3_badge">
+                    <svg width="12" height="12" fill="#fbbf24" viewBox="0 0 256 256"><path d="M235.8 119.38l-97.65-56.38a16 16 0 0 0-16 0L24.5 119.38a16 16 0 0 0-8 13.85v48.54a16 16 0 0 0 8 13.84l97.65 56.38a16 16 0 0 0 16 0l97.65-56.38a16 16 0 0 0 8-13.84v-48.54a16 16 0 0 0-8-13.85ZM128 195l-81.65-47.15V101.15L128 153.94l81.65-47.15v46.7Z"/>
+                    </svg> 已获奖
+                  </span>
+                </div>
+              </div>
+              <div class="p-6 space-y-3.5">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-white tracking-tight" data-i18n="proj3_title">智能药房</h3>
+                  <p class="text-xs text-white/35 mt-0.5" data-i18n="proj3_subtitle">基于视觉识别的自动取药与库存管理设备</p>
+                </div>
+                <p class="text-[13px] text-white/45 leading-relaxed line-clamp-2" data-i18n="proj3_desc">通过算法实现药品精准定位与取药，支持触摸查询、预约取药及库存预警，适配小型医疗场景。</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">PLC控制</span>
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">机器人编程</span>
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">视觉识别</span>
+                </div>
+                <div class="pt-2.5 border-t border-white/[0.05] flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-medium px-2 py-1 rounded-full bg-[#fbbf24]/10 text-[#fbbf24]/90" data-i18n="proj3_award_1">职业技能大赛第六名</span>
+                  <span class="text-[11px] font-medium px-2 py-1 rounded-full bg-[#fbbf24]/10 text-[#fbbf24]/90" data-i18n="proj3_award_2">金砖国赛全国选拔二等奖</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: 水下增氧机 -->
+          <div class="project-card flex-shrink-0 w-[85vw] sm:w-[420px] lg:w-[460px]">
+            <div class="glass rounded-[2rem] overflow-hidden border border-white/[0.05] hover:border-[#00d4ff]/20 transition-all duration-500 group">
+              <div class="relative aspect-video overflow-hidden bg-gradient-to-br from-[#071218] to-[#040810] flex items-center justify-center">
+                <div class="text-center space-y-3 opacity-60">
+                  <div class="w-14 h-14 rounded-2xl bg-[#00d4ff]/15 flex items-center justify-center mx-auto">
+                    <svg width="26" height="26" fill="#00d4ff" viewBox="0 0 256 256"><path d="M120 208V136h-8a40 40 0 0 1 0-80h32a40 40 0 0 1 0 80h-8v72a16 16 0 0 0 16 16h64a16 16 0 0 0 16-16V104a16 16 0 0 0-16-16h-28V56a16 16 0 0 0-16-16h-80a16 16 0 0 0-16 16v32H40a16 16 0 0 0-16 16v88a16 16 0 0 0 16 16h64a16 16 0 0 0 16-16zm24-112a24 24 0 0 0-24 24h32a24 24 0 0 0-24-24ZM56 192v-64h48v64Zm144-72h-32v88h32Z"/><path d="M56 104a24 24 0 1 1-24-24A24 24 0 0 1 56 104Zm144-32a16 16 0 1 1-16-16A16 16 0 0 1 200 72ZM96 160a16 16 0 1 1-16-16A16 16 0 0 1 96 160Zm96-16a24 24 0 1 1-24-24A24 24 0 0 1 192 144Z"/></svg>
+                  </div>
+                  <p class="text-[11px] text-white/40 font-mono" data-i18n="proj4_placeholder">Underwater Aerator</p>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-70"></div>
+                <div class="absolute top-4 left-4">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium backdrop-blur-md bg-[#00d4ff]/20 text-[#00d4ff] border border-[#00d4ff]/30 animate-pulse-subtle" data-i18n="proj4_badge">开发中</span>
+                </div>
+              </div>
+              <div class="p-6 space-y-3.5">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-white tracking-tight" data-i18n="proj4_title">水下增氧机</h3>
+                  <p class="text-xs text-white/35 mt-0.5" data-i18n="proj4_subtitle">小型鱼塘智能增氧与远程监控设备</p>
+                </div>
+                <p class="text-[13px] text-white/45 leading-relaxed line-clamp-2" data-i18n="proj4_desc">实时监测水下氧气浓度并自动调节，支持APP远程控制。低功耗防水设计，适合长期水下工作。</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">传感器</span>
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">通讯模块</span>
+                  <span class="px-2 py-1 rounded-md text-[11px] text-white/40 bg-white/[0.03]">外观设计</span>
+                </div>
+                <div class="pt-2.5 border-t border-white/[0.05] flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-medium px-2 py-1 rounded-full bg-[#00d4ff]/10 text-[#00d4ff]/90" data-i18n="proj4_status">IoT 项目 · 开发中</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spacer for last card visibility -->
+          <div class="w-[calc(50vw-48px)] flex-shrink-0 min-w-[200px]"></div>
+        </div><!-- /projects-scroll -->
+      </div><!-- /scroll-wrapper -->
+    </div>
+  </section>
+
+
+  <!-- ============ CONTACT SECTION v2 ============ -->
+  <section id="contact" class="relative py-32 md:py-40 reveal-section">
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-[#00d4ff]/[0.025] rounded-full blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Header -->
+      <div class="mb-14 max-w-2xl reveal">
+        <span class="aurora-cyan text-xs font-mono tracking-[0.2em] uppercase mb-3 block" data-i18n="contact_label">Contact</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
+          <span data-i18n="contact_title_prefix">一起创造</span><span class="gradient-text" data-i18n="contact_title_highlight">点什么</span>
+        </h2>
+        <p class="text-sm text-white/40 leading-relaxed" data-i18n="contact_desc">
+          有项目想法、合作机会，还是只是想打个招呼？随时欢迎讨论新的可能性。
+        </p>
+      </div>
+
+      <!-- Grid: Form | Info -->
+      <div class="grid lg:grid-cols-5 gap-8 lg:gap-12">
+        <!-- Contact Form (3 cols) -->
+        <form class="lg:col-cols-3 space-y-4 reveal" onsubmit="handleFormSubmit(event)">
+          <div class="glass rounded-2xl p-6 sm:p-8 border border-white/[0.05]">
+            <div class="space-y-4">
+              <div class="space-y-1.5">
+                <label for="cf-name" class="text-xs font-medium text-white/50 uppercase tracking-wider" data-i18n="form_name">姓名</label>
+                <input id="cf-name" type="text" data-i18n-ph="form_name_placeholder" placeholder="您的姓名" required class="form-input w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.07] text-white text-sm placeholder:text-white/20 focus:border-[#00d4ff]/40 focus:bg-white/[0.04] outline-none transition-all duration-300"/>
+              </div>
+              <div class="space-y-1.5">
+                <label for="cf-email" class="text-xs font-medium text-white/50 uppercase tracking-wider" data-i18n="form_email">邮箱</label>
+                <input id="cf-email" type="email" data-i18n-ph="form_email_placeholder" placeholder="your@email.com" required class="form-input w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.07] text-white text-sm placeholder:text-white/20 focus:border-[#00d4ff]/40 focus:bg-white/[0.04] outline-none transition-all duration-300"/>
+              </div>
+              <div class="space-y-1.5">
+                <label for="cf-message" class="text-xs font-medium text-white/50 uppercase tracking-wider" data-i18n="form_message">留言</label>
+                <textarea id="cf-message" rows="4" data-i18n-ph="form_message_placeholder" placeholder="告诉我关于你的项目..." required class="form-input w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.07] text-white text-sm placeholder:text-white/20 focus:border-[#00d4ff]/40 focus:bg-white/[0.04] outline-none transition-all duration-300 resize-none"></textarea>
+              </div>
+              <button type="submit" id="submit-btn" class="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#00d4ff] to-blue-500 text-white hover:shadow-[0_0_28px_rgba(0,212,255,0.22)] transition-all duration-300">
+                <span data-i18n="form_submit">发送消息</span>
+                <svg width="15" height="15" fill="currentColor" viewBox="0 0 256 256"><path d="M221.66 133.34l-160-96A8 8 0 0 0 48 43.31V213.7a8 8 0 0 0 12.66 6.44l48-32V168a8 8 0 0 1 16 0v20.14l48 32A8 8 0 0 0 185.34 216a8 8 0 0 0 3.32-.73l160-96a8 8 0 0 0 0-13.76ZM56 194.69V62.31L196.91 147Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Contact Info + Socials (2 cols) -->
+        <div class="lg:col-span-2 flex flex-col gap-5 reveal">
+          <!-- Info Card -->
+          <div class="glass rounded-2xl p-6 border border-white/[0.05] space-y-5">
+            <h3 class="font-display text-base font-bold text-white" data-i18n="contact_info_title">联系方式</h3>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#00d4ff]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg width="16" height="16" fill="#00d4ff" viewBox="0 0 256 256"><path d="M231.84 175.09A56 56 0 0 1 176 224H80a56 56 0 0 1-47.81-84.83l79.5-132.53a16 16 0 0 1 27.56 0L207.27 130h-38.89l-29.37-49a8 8 0 1 0-13.74 8.24L154.62 138H176a40 40 0 0 1 35.78 22.25 40.16 40.16 0 0 1 20.06 14.84ZM82.86 184h93.28l-26.94 44.95a8 8 0 0 1-6.86 3.9h-52.68a8 8 0 0 1-6.8-12.21Z"/></svg>
+                </div>
+                <div>
+                  <p class="text-[11px] text-white/30 uppercase tracking-wider mb-0.5" data-i18n="contact_email_label">邮箱</p>
+                  <a href="mailto:afu@example.com" class="text-sm text-white/75 hover:text-[#00d4ff] transition-colors">afu@example.com</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#ff6b35]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg width="16" height="16" fill="#ff6b35" viewBox="0 0 256 256"><path d="M128 80a32 32 0 1 1 32-32 32 32 0 0 1-32 32Zm0-48a16 16 0 1 0 16 16 16 16 0 0 0-16-16ZM80 104a24 24 0 1 1 24-24 24 24 0 0 1-24 24Zm0-32a8 8 0 1 0 8 8 8 8 0 0 0-8-8Zm96 32a24 24 0 1 1 24-24 24 24 0 0 1-24 24Zm0-32a8 8 0 1 0 8 8 8 8 0 0 0-8-8Zm-48 72a72.08 72.08 0 0 0-72 72 8 8 0 0 0 16 0 56.06 56.06 0 0 1 56-56 8 8 0 0 0 0-16Zm96 72a72.08 72.08 0 0 0-72-72 8 8 0 0 0 0 16 56.06 56.06 0 0 1 56 56 8 8 0 0 0 16 0Zm-96-24a48 48 0 0 0-48 48 8 8 0 0 0 16 0 32 32 0 0 1 32-32 8 8 0 0 0 0-16Z"/></svg>
+                </div>
+                <div>
+                  <p class="text-[11px] text-white/30 uppercase tracking-wider mb-0.5" data-i18n="contact_location_label">位置</p>
+                  <p class="text-sm text-white/75" data-i18n="contact_location_value">中国福建省福州市</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Cards -->
+          <div class="grid grid-cols-3 gap-3">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="group glass rounded-xl p-4 hover:border-white/12 transition-all duration-300 border border-white/[0.04]">
+              <svg width="22" height="22" fill="white" class="mb-2 opacity-60 group-hover:opacity-100 group-hover:text-white transition-all" viewBox="0 0 256 256"><path d="M216 208h-40V121.85a56 56 0 1 0-88-45.93V208H48V48h40v33.51A95.91 95.91 0 0 1 160 48h8a72 72 0 0 1 48 67.77ZM32 48h16v160H32ZM120 24a24 24 0 1 1-24-24 24 24 0 0 1 24 24Z"/></svg>
+              <h4 class="text-[12px] font-semibold text-white/70 group-hover:text-white transition-colors">GitHub</h4>
+            </a>
+            <a href="#" class="group glass rounded-xl p-4 hover:border-white/12 transition-all duration-300 border border-white/[0.04]">
+              <svg width="22" height="22" fill="#07c160" class="mb-2 opacity-70 group-hover:opacity-100 transition-all" viewBox="0 0 256 256"><path d="M232 56H180a36 36 0 0 0-36 36v28H112a36 36 0 0 0-36 36v48a36 36 0 0 0 36 36h120a16 16 0 0 0 16-16V72a16 16 0 0 0-16-16ZM112 204v-48h32v84h-32a12 12 0 0 1-12-12Zm104 12h-52V124a12 12 0 0 1 12-12h44v104a4 4 0 0 1-4 4ZM180 80a12 12 0 0 1 12 12v20h-44V92a12 12 0 0 1 12-12Zm-58 116a16 16 0 1 1-16-16 16 16 0 0 1 16 16Zm88 0a16 16 0 1 1-16-16 16 16 0 0 1 16 16Z"/></svg>
+              <h4 class="text-[12px] font-semibold text-white/70 group-hover:text-white transition-colors">WeChat</h4>
+            </a>
+            <a href="https://gamemcu.com/su7" target="_blank" rel="noopener noreferrer" class="group glass rounded-xl p-4 hover:border-white/12 transition-all duration-300 border border-white/[0.04]">
+              <svg width="22" height="22" fill="#00d4ff" class="mb-2 opacity-70 group-hover:opacity-100 transition-all" viewBox="0 0 256 256"><path d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h56v24H88a8 8 0 0 0 0 16h80a8 8 0 0 0 0-16h-8v-24h56a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16ZM88 220v-24h80v24ZM216 200H40V56h176Z"/><path d="M96 104h24v24H96zM144 104h24v24h-24zM96 144h24v24H96zM144 144h24v24h-24z"/></svg>
+              <h4 class="text-[12px] font-semibold text-white/70 group-hover:text-white transition-colors">GameMCU</h4>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-20 pt-6 border-t border-white/[0.04]">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-xs text-white/20">&copy; 2026 Afu. <span data-i18n="footer_crafted">用心打造于福州</span></p>
+          <p class="text-[11px] text-white/12">Built with Spline, Tailwind CSS &amp; Vanilla JS</p>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ SPLINE 3D ROBOT SCENE ============ -->
+  <script>
+    // Spline iframe load handler - remove loading overlay
+    (function() {
+      var iframe = document.getElementById('spline-iframe');
+      var loadingOverlay = document.getElementById('spline-loading');
+
+      if (!iframe || !loadingOverlay) return;
+
+      // Remove overlay when iframe loads
+      iframe.addEventListener('load', function() {
+        console.log('[Spline] 3D Robot iframe loaded!');
+        setTimeout(function() {
+          loadingOverlay.style.opacity = '0';
+          setTimeout(function() { loadingOverlay.style.display = 'none'; }, 1000);
+        }, 800);
+      });
+
+      // Fallback: force show content after max wait
+      setTimeout(function() {
+        if (loadingOverlay && loadingOverlay.style.display !== 'none') {
+          console.log('[Spline] Fallback: removing loading overlay');
+          loadingOverlay.style.opacity = '0';
+          setTimeout(function() { if (loadingOverlay) loadingOverlay.style.display = 'none'; }, 1000);
+        }
+      }, 5000);
+    })();
+  </script>
+
+  <!-- ============ I18N SYSTEM + INTERACTION SCRIPTS ============ -->
+  <script>
+  // ========== I18N DICTIONARY ==========
+  const i18n = {
+    zh: {
+      // 页面元信息
+      page_title: "AFU | 创意开发者 & 机器人工程师",
+      // 导航
+      nav_home: "首页", nav_about: "关于", nav_skills: "技能", nav_projects: "项目", nav_contact: "联系",
+      // Hero 区域
+      hero_status: "开放接项目", hero_greeting: "你好，我是",
+      hero_subtitle_line1: "智能机器人技术 & 软件工程",
+      hero_subtitle_line2: "3D 打印创客，羽毛球爱好者",
+      hero_cta_work: "查看作品", hero_cta_contact: "联系我",
+      // 统计数据
+      stat_awards: "获奖次数", stat_parts: "项目数量", stat_coffee: "专利数量", stat_graduate: "毕业年份",
+      scroll_hint: "向下滚动",
+      // 关于我
+      about_label: "关于我", about_title_prefix: "将好奇心转化为", about_title_highlight: "创造",
+      about_one_line: "厦门理工学院 · 智能机器人技术<br class='sm:hidden'/><span class='aurora-cyan'>将好奇心转化为创造</span> 的探索者",
+      about_bio_1: "我是 <strong class=\"text-white/85\">阿福</strong>，<strong class=\"text-[#00d4ff]\">厦门理工学院</strong> 大二学生，智能机器人技术专业。",
+      about_bio_2: "从设计 <strong class=\"text-[#ff6b35]\">ZERO 机械臂</strong> 到参加 <strong class=\"text-[#a855f7]\">金砖世界技能大赛</strong>，我相信在实践中学习。",
+      about_job_title: "机器人工程师 · 创意开发者",
+      about_subtitle: "一个热爱技术与创造的探索者",
+      timeline_label: "时间线",
+      tl_item_1_title: "高中羽毛球生涯", tl_item_1_desc: "漳州市中学生运动会 单打第四 / 双打第五",
+      tl_item_2_title: "金砖AI机器人系统集成", tl_item_2_desc: "全国选拔赛二等奖 · 队长",
+      tl_item_3_title: "ZERO机械臂项目", tl_item_3_desc: "6自由度DIY机械臂 · 28种物料 / 约1300元预算",
+      tl_item_4_title: "厦门理工毕业", tl_item_4_desc: "软件工程（自考本科）· 进行中...",
+      // 技能
+      skills_label: "专业技能", skills_title_prefix: "驱动我的", skills_title_highlight: "核心能力",
+      skill_robotics_title: "机器人 & 硬件", skill_robotics_desc: "机械臂设计、嵌入式开发（STM32/ESP32）、PLC集成及工业自动化。",
+      skill_frontend_title: "前端开发", skill_frontend_desc: "使用 React/Next.js 构建现代网页应用，响应式设计，像素级UI还原。",
+      skill_embedded_title: "嵌入式系统", skill_embedded_desc: "固件开发、传感器驱动、电机控制、IoT物联网解决方案。",
+      skill_3d_title: "3D设计与建模", skill_3d_desc: "SolidWorks CAD建模、机械零部件设计与样机可视化呈现。",
+      skill_photo_title: "摄影与视觉艺术", skill_photo_desc: "通过镜头捕捉瞬间，构图叙事与视觉表达。",
+      skill_creative_title: "创意工具与自动化", skill_creative_desc: "从设计到部署的全流程创意工作流，含云服务集成。",
+      // 项目
+      proj_label: "作品集", proj_title_prefix: "精选", proj_title_highlight: "项目", proj_scroll_hint: "左右滑动浏览",
+      proj1_badge: "已获奖", proj1_title: "智能小屋", proj1_subtitle: "IoT智能家居模拟系统",
+      proj1_desc: "集成环境感知与设备联动控制，支持灯光、窗帘、湿度远程调控。实用性强，可演示展示。",
+      proj1_placeholder: "IoT智能家居系统",
+      proj1_award_1: "科学艺术展三等奖", proj1_award_2: "AI创意赛三等奖",
+      proj2_badge: "已获奖", proj2_title: "小型人形机器人", proj2_subtitle: "基础动作与交互的教学演示机器人",
+      proj2_desc: "舵机驱动行走、挥手、转向，搭载语音识别模块。易组装，可扩展。",
+      proj2_placeholder: "小型人形机器人原型机",
+      proj2_award: "人形机器人省级选拔赛三等奖",
+      proj3_badge: "已获奖", proj3_title: "智能药房", proj3_subtitle: "视觉识别自动化取药系统",
+      proj3_desc: "算法驱动的精准药品定位取药，触屏查询、预约取药、库存预警，适用于小型医疗场景。",
+      proj3_placeholder: "智能药房系统",
+      proj3_award_1: "职业技能大赛第六名", proj3_award_2: "金砖国赛全国选拔二等奖",
+      proj4_badge: "开发中", proj4_title: "水下增氧机", proj4_subtitle: "小鱼塘智能增氧监控方案",
+      proj4_desc: "实时水下溶氧浓度监测与自动调节，APP远程控制。低功耗防水设计，适合长期使用。",
+      proj4_placeholder: "水下增氧机",
+      proj4_status: "IoT项目 · 开发中",
+      btn_view_details: "查看详情",
+      // 联系方式
+      contact_label: "联系我", contact_title_prefix: "一起创造", contact_title_highlight: "点什么吧",
+      contact_desc: "有项目想法、合作机会，或者只是想打个招呼？随时欢迎讨论新的可能性。",
+      form_name: "姓名", form_name_placeholder: "你的名字",
+      form_email: "邮箱", form_email_placeholder: "your@email.com",
+      form_message: "留言", form_message_placeholder: "说说你的想法...",
+      form_submit: "发送消息",
+      contact_info_title: "联系方式", contact_email_label: "邮箱", contact_location_label: "位置", contact_location_value: "中国福建省福州市",
+      footer_crafted: "用心打造于福州",
+      about_location_tag: "福州",
+      // 奖项时间线
+      awards_label: "荣誉与奖项", awards_title: "历程", awards_full_title: "荣誉<span class='gradient-text'>历程</span>", awards_subtitle: "2025-2026 学年 · 竞赛与学术荣誉记录",
+      awd_1_level: "三等奖", awd_1_title: "海峡大学生人工智能创意赛",
+      awd_2_level: "三等奖", awd_2_title: "一带一路暨金砖国家技能发展与技术创新大赛<br/>第二届人形机器人场景应用挑战赛省级选拔赛",
+      awd_3_level: "二等奖", awd_3_title: "金砖国家职业技能大赛<br/>人工智能机器人系统集成及应用赛项 · 全国地区选拔赛",
+      awd_4_level: "三等奖", awd_4_title: "福州市第十五届在榕高校大学生科学艺术展",
+      awd_5_level: "优秀奖", awd_5_title: "福建省2025职业院校技能大赛",
+      awd_6_level: "一等奖", awd_6_title: "2026福建省中华职业信息技术创新应用大赛<br/>信息安全赛道",
+    },
+    en: {
+      // Page meta
+      page_title: "AFU | Creative Developer & Robotics Engineer",
+      // Navigation
+      nav_home: "Home", nav_about: "About", nav_skills: "Skills", nav_projects: "Projects", nav_contact: "Contact",
+      // Hero
+      hero_status: "Open for Projects", hero_greeting: "Hi, I'm",
+      hero_subtitle_line1: "Intelligent Robotics & Software Engineering",
+      hero_subtitle_line2: "3D Printing Maker, Badminton Enthusiast",
+      hero_cta_work: "View Work", hero_cta_contact: "Contact Me",
+      // Stats
+      stat_awards: "Awards Won", stat_parts: "Projects Built", stat_coffee: "Patents Held", stat_graduate: "Grad Year",
+      scroll_hint: "Scroll Down",
+      // About
+      about_label: "About Me", about_title_prefix: "Turning curiosity into ", about_title_highlight: "creation",
+      about_one_line: "Xiamen University of Technology · Intelligent Robotics<br class='sm-hidden'/><span class='aurora-cyan'>Turning curiosity into creation</span> explorer",
+      about_bio_1: "I'm <strong class=\"text-white/85\">Afu</strong>, a sophomore at <strong class=\"text-[#00d4ff]\">Xiamen University of Technology</strong>, majoring in Intelligent Robotics.",
+      about_bio_2: "From designing the <strong class=\"text-[#ff6b35]\">ZERO robot arm</strong> to competing in the <strong class=\"text-[#a855f7]\">BRICS WorldSkills competition</strong>, I believe in learning by building.",
+      about_job_title: "Robotics Engineer · Creative Developer",
+      about_subtitle: "An explorer who loves technology and creation",
+      timeline_label: "Timeline",
+      tl_item_1_title: "High School Badminton Career", tl_item_1_desc: "Zhangzhou City Sports Meet, Singles 4th / Doubles 5th",
+      tl_item_2_title: "BRICS AI Robot System", tl_item_2_desc: "National Qualifier 2nd Prize · Team Lead",
+      tl_item_3_title: "ZERO Robotic Arm Project", tl_item_3_desc: "6-DOF DIY Robot Arm · 28 parts / ~1300 RMB budget",
+      tl_item_4_title: "Graduation from XMUT", tl_item_4_desc: "Software Engineering (Self-study B.S.) · In progress...",
+      // Skills
+      skills_label: "Expertise", skills_title_prefix: "Skills that ", skills_title_highlight: "power my work",
+      skill_robotics_title: "Robotics & Hardware", skill_robotics_desc: "Mechanical arm design, embedded systems (STM32/ESP32), PLC integration, industrial automation.",
+      skill_frontend_title: "Frontend Dev", skill_frontend_desc: "Modern web with React/Next.js, responsive design, pixel-perfect UI.",
+      skill_embedded_title: "Embedded Systems", skill_embedded_desc: "Firmware, sensors, motor control, IoT connectivity solutions.",
+      skill_3d_title: "3D Design & Modeling", skill_3d_desc: "SolidWorks CAD modeling, mechanical part design & prototype visualization.",
+      skill_photo_title: "Photography & Visual Art", skill_photo_desc: "Capturing moments through lens, composition and visual storytelling.",
+      skill_creative_title: "Creative Tools & Automation", skill_creative_desc: "Full-stack creative workflow from design to deployment including cloud services.",
+      // Projects
+      proj_label: "Portfolio", proj_title_prefix: "Featured ", proj_title_highlight: "projects", proj_scroll_hint: "Scroll horizontally",
+      proj1_badge: "Awarded", proj1_title: "Smart Home", proj1_subtitle: "IoT-based smart living environment simulator",
+      proj1_desc: "Integrated environmental sensing and device automation linkage for lighting, curtains, humidity remote control. Practical and demonstrative.",
+      proj1_placeholder: "IoT Smart Home System",
+      proj1_award_1: "Science Art Exhibition 3rd Prize", proj1_award_2: "AI Creativity Contest 3rd Prize",
+      proj2_badge: "Awarded", proj2_title: "Humanoid Robot", proj2_subtitle: "Teaching demo robot with basic motion and interaction",
+      proj2_desc: "Servo-driven walking, waving, turning with voice recognition module. Easy assembly, extensible.",
+      proj2_placeholder: "Humanoid Robot Prototype",
+      proj2_award: "Humanoid Robot Contest Provincial 3rd Prize",
+      proj3_badge: "Awarded", proj3_title: "Smart Pharmacy", proj3_subtitle: "Vision-based automated dispensing system",
+      proj3_desc: "Algorithm-driven precise drug positioning and dispensing, touch query, appointment pickup, stock alerting for small medical scenarios.",
+      proj3_placeholder: "Smart Pharmacy System",
+      proj3_award_1: "Vocational Skills Contest 6th Place", proj3_award_2: "BRICS National Qualifier 2nd Prize",
+      proj4_badge: "In Development", proj4_title: "Underwater Aerator", proj4_subtitle: "Smart aeration and monitoring for small fish ponds",
+      proj4_desc: "Real-time underwater O2 concentration monitoring with auto-regulation, APP remote control. Low-power waterproof design for long-term use.",
+      proj4_placeholder: "Underwater Aerator",
+      proj4_status: "IoT Project · In Development",
+      btn_view_details: "View Details",
+      // Contact
+      contact_label: "Contact", contact_title_prefix: "Let's build something ", contact_title_highlight: "together",
+      contact_desc: "Have a project idea, collaboration opportunity, or just want to say hi? Always open to discussing new possibilities.",
+      form_name: "Name", form_name_placeholder: "Your name",
+      form_email: "Email", form_email_placeholder: "your@email.com",
+      form_message: "Message", form_message_placeholder: "Tell me about your project...",
+      form_submit: "Send Message",
+      contact_info_title: "Get in Touch", contact_email_label: "Email", contact_location_label: "Location", contact_location_value: "Fuzhou, Fujian Province, China",
+      footer_crafted: "Crafted with passion in Fuzhou",
+      about_location_tag: "Fuzhou",
+      // Awards timeline
+      awards_label: "Honors & Awards", awards_title: "Journey", awards_full_title: "Honors <span class='gradient-text'>Journey</span>", awards_subtitle: "2025-2026 · Competition & Academic Honors",
+      awd_1_level: "3rd Prize", awd_1_title: "Strait University AI Creative Competition",
+      awd_2_level: "3rd Prize", awd_2_title: "BRI & BRICS Skills Development Challenge<br/>Humanoid Robot Scene Application (Provincial Selection)",
+      awd_3_level: "2nd Prize", awd_3_title: "BRICS Vocational Skills Competition<br/>AI Robot System Integration & Application (National Regional Selection)",
+      awd_4_level: "3rd Prize", awd_4_title: "Fuzhou 15th College Student Science & Art Exhibition",
+      awd_5_level: "Excellence Award", awd_5_title: "Fujian Province 2025 Vocational Skills Competition",
+      awd_6_level: "1st Prize 🏆", awd_6_title: "2026 Fujian China-Vocational IT Innovation Competition<br/>Information Security Track",
+    }
+  };
+
+  // ========== I18n ENGINE ==========
+  let currentLang = localStorage.getItem('afu-lang') || 'zh';
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.setAttribute('data-lang', lang);
+    
+    // Update switcher UI
+    const iconEl = document.getElementById('lang-icon');
+    const labelEl = document.getElementById('lang-label');
+    if (iconEl) iconEl.textContent = lang === 'zh' ? 'EN' : '中';
+    if (labelEl) labelEl.textContent = lang === 'zh' ? 'EN' : 'CN';
+    
+    // Update mobile switcher
+    const mobileLangBtn = document.querySelector('#navbar button[onclick*="toggleLang"]');
+    if (mobileLangBtn && mobileLangBtn.id !== 'lang-toggle') {
+      mobileLangBtn.textContent = lang === 'zh' ? 'EN' : '中';
+    }
+    
+    // Add transitioning class for smooth effect
+    document.body.classList.add('lang-switching');
+    
+    // Apply translations
+    const texts = i18n[lang];
+    Object.keys(texts).forEach(key => {
+      // Handle data-i18n elements
+      document.querySelectorAll(`[data-i18n="${key}"]`).forEach(el => {
+        el.innerHTML = texts[key];
+      });
+      // Handle placeholders
+      document.querySelectorAll(`[data-i18n-ph="${key}"]`).forEach(el => {
+        el.placeholder = texts[key];
+      });
+    });
+
+    // Update page title
+    const titleKey = 'page_title';
+    if (texts[titleKey]) {
+      document.getElementById('page-title').textContent = texts[titleKey];
+    }
+
+    // Remove transitioning after brief delay
+    setTimeout(() => {
+      document.body.classList.remove('lang-switching');
+    }, 150);
+
+    // Persist
+    localStorage.setItem('afu-lang', lang);
+  }
+
+  function toggleLang() {
+    const next = currentLang === 'zh' ? 'en' : 'zh';
+    applyLanguage(next);
+  }
+
+  // Init language on load
+  applyLanguage(currentLang);
+
+  // ========== NAVBAR SCROLL EFFECT ==========
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('glass-strong', window.scrollY > 50);
+    navbar.classList.toggle('py-3', window.scrollY > 50);
+    navbar.classList.toggle('py-5', window.scrollY <= 50);
+  }, { passive: true });
+
+  // Active nav section detection
+  const sections = ['hero','about','skills','projects','contact'];
+  window.addEventListener('scroll', () => {
+    for (let i = sections.length - 1; i >= 0; i--) {
+      const el = document.getElementById(sections[i]);
+      if (el && el.getBoundingClientRect().top <= 120) {
+        document.querySelectorAll('.nav-item').forEach(l => l.classList.remove('active'));
+        const al = document.querySelector(`a[href="#${sections[i]}"].nav-item`);
+        if (al) al.classList.add('active');
+        break;
+      }
+    }
+  }, { passive: true });
+
+  // Scroll reveal observer
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal-section').forEach(s => revealObserver.observe(s));
+  document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+
+  // Timeline staggered reveal
+  const timelineSection = document.getElementById('awards');
+  if (timelineSection) {
+    const tlObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const items = entry.target.querySelectorAll('.timeline-item');
+          items.forEach((item, i) => {
+            setTimeout(() => item.classList.add('revealed'), i * 150);
+          });
+          tlObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    tlObserver.observe(timelineSection);
+  }
+
+  // Awards Bell Curve Hover (initialized from deferred init)
+  if (window.__awardsBellCurveInit) {
+    window.__awardsBellCurveInit();
+  }
+
+  // Mobile menu
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const oi = document.getElementById('menu-icon-open'), ci = document.getElementById('menu-icon-close');
+    menu.classList.toggle('open'); oi.classList.toggle('hidden'); ci.classList.toggle('hidden');
+  }
+  function closeMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const oi = document.getElementById('menu-icon-open'), ci = document.getElementById('menu-icon-close');
+    menu.classList.remove('open'); oi.classList.remove('hidden'); ci.classList.add('hidden');
+  }
+
+  // Form submit handler
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const sendingText = currentLang === 'zh' ? '发送中...' : 'Sending...';
+    const sentText = currentLang === 'zh' ? '消息已发送！' : 'Message Sent!';
+    const sendAgainText = currentLang === 'zh' ? '发送消息' : 'Send Message';
+    btn.innerHTML = `<span class="animate-spin inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full mr-2"></span>${sendingText}`;
+    setTimeout(() => {
+      btn.innerHTML = `${sentText} <svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M229.66 218.34l-62-183.84a16 16 0 0 0-30.15 0l-62 183.84a8 8 0 0 0 14.08 7.47L104.89 192h46.22l15.3 33.81a8 8 0 0 0 14.08-7.47ZM128 74.28 145.07 176H110.93Z"/></svg>`;
+      e.target.reset();
+      setTimeout(() => {
+        btn.innerHTML = `${sendAgainText} <svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M221.66 133.34l-160-96A8 8 0 0 0 48 43.31V213.7a8 8 0 0 0 12.66 6.44l48-32V168a8 8 0 0 1 16 0v20.14l48 32A8 8 0 0 0 185.34 216a8 8 0 0 0 3.32-.73l160-96a8 8 0 0 0 0-13.76ZM56 194.69V62.31L196.91 147Z"/></svg>`;
+      }, 3000);
+    }, 1500);
+  }
+
+  // Smooth scroll fallback
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const t = document.querySelector(this.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  </script>
+
+  <!-- ============ PROJECTS SCROLL ENGINE v9 (always-on physics) ============ -->
+  <script>
+    (function() {
+      var container = document.getElementById('pscroll');
+      if (!container) return;
+
+      var cards = container.querySelectorAll('.project-card');
+      if (cards.length === 0) return;
+
+      /* v9: Always-running physics simulation - rAF loop runs FOREVER, no state machine */
+
+      // --- Wrap children into track ---
+      var track = document.createElement('div');
+      track.className = 'ps-track';
+      track.style.display = 'flex';
+      track.style.gap = '40px';
+      track.style.willChange = 'transform';
+      while (container.firstChild) { track.appendChild(container.firstChild); }
+      container.appendChild(track);
+
+      // --- Physics state ---
+      var pos = 0, raw = 0, vel = 0, maxScroll = 0;
+      var cardCenters = [];
+      var CARD_GAP = 40;
+      var snapTarget = 0, snapVel = 0, isSnapping = false;
+
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+      function measure() {
+        maxScroll = Math.max(0, track.scrollWidth - container.clientWidth);
+        cardCenters = [];
+        // Account for leading spacer (first child may be non-card spacer)
+        var offset = 0;
+        var firstChild = track.firstElementChild;
+        if (firstChild && !firstChild.classList.contains('project-card')) {
+          offset = firstChild.offsetWidth + CARD_GAP;
+        }
+        for (var i = 0; i < cards.length; i++) {
+          var w = cards[i].offsetWidth;
+          cardCenters.push(offset + w / 2);
+          offset += w + CARD_GAP;
+        }
+        raw = clamp(raw, 0, maxScroll);
+        pos = clamp(pos, 0, maxScroll);
+      }
+
+      function render() {
+        pos += (raw - pos) * 0.18; // smooth lerp
+        pos = clamp(pos, 0, maxScroll);
+        track.style.transform = 'translate3d(' + (-pos) + 'px, 0, 0)';
+        // Active highlight
+        var vc = pos + container.clientWidth / 2;
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.toggle('active-card', Math.abs(vc - cardCenters[i]) < 300);
+        }
+      }
+
+      function findSnapTarget(fromRaw) {
+        var vc = fromRaw + container.clientWidth / 2;
+        var best = 0, bd = Infinity;
+        for (var i = 0; i < cardCenters.length; i++) {
+          var d = Math.abs(vc - cardCenters[i]);
+          if (d < bd) { bd = d; best = i; }
+        }
+        return cardCenters[best] - container.clientWidth / 2;
+      }
+
+      // ==================== MAIN LOOP (NEVER STOPS) ====================
+      function tick() {
+        if (isSnapping) {
+          raw += snapVel;
+          snapVel *= 0.82;
+          if (Math.abs(raw - snapTarget) < 0.5 && Math.abs(snapVel) < 0.3) {
+            raw = snapTarget; snapVel = 0; isSnapping = false;
+          }
+        } else {
+          vel *= 0.92;
+          raw += vel;
+          if (raw < 0) { raw = 0; vel *= -0.3; if (Math.abs(vel) < 0.5) vel = 0; }
+          else if (raw > maxScroll) { raw = maxScroll; vel *= -0.3; if (Math.abs(vel) < 0.5) vel = 0; }
+          if (Math.abs(vel) < 0.08) {
+            vel = 0;
+            var st = findSnapTarget(raw);
+            if (Math.abs(raw - st) > 1) { isSnapping = true; snapTarget = st; snapVel = clamp((snapTarget - raw) * 0.12, -12, 12); }
+            else { raw = st; }
+          }
+        }
+        render();
+        requestAnimationFrame(tick);
+      }
+
+      // --- Wheel: break snap + add velocity ---
+      container.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        isSnapping = false;
+        var d = e.deltaY;
+        if (e.deltaMode === 1) d *= 32;
+        else if (e.deltaMode === 2) d *= 80;
+        var impulse = clamp(d * 0.085, -14, 14);
+        vel += impulse;
+        vel = clamp(vel, -20, 20);
+      }, { passive: false });
+
+      // --- Click card → snap ---
+      for (var ci = 0; ci < cards.length; ci++) {
+        (function(card, idx) {
+          card.style.cursor = 'pointer';
+          card.addEventListener('click', function() {
+            isSnapping = false;
+            var tp = cardCenters[idx] - container.clientWidth / 2;
+            isSnapping = true;
+            snapTarget = clamp(tp, 0, maxScroll);
+            snapVel = clamp((snapTarget - raw) * 0.12, -12, 12);
+          });
+        })(cards[ci], ci);
+      }
+
+      // --- Keyboard ---
+      container.setAttribute('tabindex', '0');
+      container.addEventListener('keydown', function(e) {
+        var vc = raw + container.clientWidth / 2;
+        var best = 0, bd = Infinity;
+        for (var i = 0; i < cardCenters.length; i++) {
+          if (Math.abs(vc - cardCenters[i]) < bd) { bd = Math.abs(vc - cardCenters[i]); best = i; }
+        }
+        isSnapping = false;
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          var ni = Math.min(best + 1, cards.length - 1);
+          var tp = cardCenters[ni] - container.clientWidth / 2;
+          isSnapping = true; snapTarget = clamp(tp, 0, maxScroll); snapVel = clamp((snapTarget - raw) * 0.12, -12, 12);
+        }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var ni = Math.max(best - 1, 0);
+          var tp = cardCenters[ni] - container.clientWidth / 2;
+          isSnapping = true; snapTarget = clamp(tp, 0, maxScroll); snapVel = clamp((snapTarget - raw) * 0.12, -12, 12);
+        }
+      });
+
+      // --- Init & GO ---
+      measure();
+      window.addEventListener('resize', measure);
+      if (cardCenters.length > 0) {
+        var fcp = cardCenters[0] - container.clientWidth / 2;
+        raw = clamp(Math.round(fcp), 0, maxScroll);
+        pos = raw;
+      }
+      render();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
+  <!-- ============ v2 NEW SCRIPTS ============ -->
+
+
+  <!-- Spline About Section Loader -->
+
+  <!-- Spline About Section Loader -->
+  <script>
+    (function() {
+      var iframe = document.getElementById('about-spline');
+      var overlay = document.getElementById('about-spline-loading');
+      if (!iframe || !overlay) return;
+      iframe.addEventListener('load', function() {
+        setTimeout(function() {
+          overlay.style.opacity = '0';
+          setTimeout(function() { if(overlay) overlay.style.display='none'; }, 700);
+        }, 600);
+      });
+      // Fallback after 6s
+      setTimeout(function() {
+        if (overlay && overlay.style.display !== 'none') {
+          overlay.style.opacity = '0';
+          setTimeout(function() { if(overlay) overlay.style.display='none'; }, 600);
+        }
+      }, 6000);
+    })();
+  </script>
+
+  <!-- Skill Progress Bar Animation on Scroll -->
+  <script>
+    (function() {
+      var bars = document.querySelectorAll('.skill-bar');
+      if (bars.length === 0) return;
+
+      var animated = new Set();
+      var skillObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !animated.has(entry.target)) {
+            animated.add(entry.target);
+            var w = entry.target.style.getPropertyValue('--bar-width') || entry.target.dataset.width || '80%';
+            // Small delay to ensure DOM is ready
+            requestAnimationFrame(function() {
+              requestAnimationFrame(function() {
+                entry.target.style.width = w;
+              });
+            });
+          }
+        });
+      }, { threshold: 0.3, rootMargin: '0px 0px -40px 0px' });
+
+      bars.forEach(function(b) { skillObserver.observe(b); });
+    })();
+  </script>
+
+</body>
+</html>
